@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171512">
+
+  <title>ÉCLAT | Create Account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #171512;
+      color: #f5f0e8;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #201d19;
+      border: 1px solid rgba(198,169,120,.2);
+      overflow: hidden;
+      animation: appear .8s ease;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 650px;
+      background:
+        linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.7)),
+        url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85')
+        center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 45px;
+    }
+
+    .visual-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      letter-spacing: 7px;
+    }
+
+    .visual-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 65px);
+      line-height: .98;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .visual-text p {
+      color: #e0d6c6;
+      font-size: 12px;
+      letter-spacing: 2px;
+      line-height: 2;
+      text-transform: uppercase;
+    }
+
+    .form-section {
+      padding: 65px 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      color: #b89a6a;
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #aaa198;
+      font-size: 12px;
+      margin-bottom: 35px;
+      line-height: 1.8;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px;
+      color: #c8bda9;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      background: #29251f;
+      border: 1px solid #494137;
+      outline: none;
+      color: white;
+      font-family: inherit;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    input:focus {
+      border-color: #b89a6a;
+      background: #302a22;
+    }
+
+    input::placeholder {
+      color: #81786e;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b89a6a;
+      cursor: pointer;
+      font-size: 11px;
+      background: none;
+      border: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 17px;
+      margin-top: 10px;
+      background: #b89a6a;
+      color: #171512;
+      border: 1px solid #b89a6a;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      transition: .3s;
+    }
+
+    .submit-btn:hover {
+      background: transparent;
+      color: #d0b78f;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #82786d;
+      font-size: 10px;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #494137;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      color: #eee6da;
+      border: 1px solid #494137;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .google-btn:hover {
+      border-color: #b89a6a;
+    }
+
+    .login {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: #a79c90;
+    }
+
+    .login a,
+    .back-link {
+      color: #c6a978;
+      text-decoration: none;
+    }
+
+    .login a:hover,
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-link {
+      display: inline-block;
+      text-align: center;
+      margin-top: 22px;
+      font-size: 11px;
+    }
+
+    #message {
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 15px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 760px) {
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+
+      .visual {
+        min-height: 230px;
+        padding: 25px;
+      }
+
+      .visual-text h2 {
+        font-size: 38px;
+      }
+
+      .form-section {
+        padding: 40px 28px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <section class="visual">
+      <div class="visual-logo">ÉCLAT</div>
+
+      <div class="visual-text">
+        <h2>Elegance<br>is an art.</h2>
+        <p>A world of timeless sophistication.</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+
+      <p class="eyebrow">WELCOME TO ÉCLAT</p>
+
+      <h1>Create Account</h1>
+
+      <p class="subtitle">
+        Begin your journey with ÉCLAT.<br>
+        Create an account to get started.
+      </p>
+
+      <form id="signupForm">
+
+        <div class="field">
+          <label for="fullname">FULL NAME</label>
+          <input
+            type="text"
+            id="fullname"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="6"
+              required>
+            <button type="button" class="toggle-password"
+              data-target="password">SHOW</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">CONFIRM PASSWORD</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              required>
+            <button type="button" class="toggle-password"
+              data-target="confirmPassword">SHOW</button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="signupBtn">
+          CREATE ACCOUNT
+        </button>
+
+      </form>
+
+      <div class="divider">OR</div>
+
+      <button class="google-btn" id="googleSignup">
+        Continue with Google
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <p class="login">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+      </p>
+
+      <a href="https://sites.google.com/view/eithel-d-pegarro/home"
+         class="back-link">
+        ← BACK TO HOME
+      </a>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
