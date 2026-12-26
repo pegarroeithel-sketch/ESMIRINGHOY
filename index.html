@@ -4,367 +4,1120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f5ef">
-<title>ÉCLAT BEAUTY | Timeless Beauty</title>
+<meta name="theme-color" content="#faf7f2">
+<title>ÉCLAT BEAUTY | Welcome</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-min-height:100vh;
-background:#f8f5ef;
-color:#342c24;
-font-family:'DM Sans',sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:25px 15px;
+:root {
+  --cream:#faf7f2;
+  --ivory:#f1e9df;
+  --white:#fffefa;
+  --gold:#b99a68;
+  --brown:#44362e;
+  --muted:#93847a;
+  --border:#e9e0d6;
+  --error:#bd5555;
 }
 
-.container{
-width:100%;
-max-width:1050px;
-min-height:650px;
-display:grid;
-grid-template-columns:1fr 1fr;
-background:#fffdf9;
-box-shadow:0 20px 70px rgba(54,42,27,.12);
-border-radius:5px;
-overflow:hidden;
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-.visual{
-position:relative;
-min-height:650px;
-background:
-linear-gradient(rgba(35,27,19,.12),rgba(35,27,19,.48)),
-url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85")
-center/cover;
-display:flex;
-align-items:flex-end;
-padding:55px;
-color:white;
+body {
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
 }
 
-.visual-content{max-width:390px}
-.eyebrow{font-size:10px;letter-spacing:4px;margin-bottom:20px}
-
-.visual h1{
-font-family:'Playfair Display',serif;
-font-size:clamp(38px,5vw,62px);
-font-weight:400;
-line-height:1.1;
-margin-bottom:18px;
+button,input {
+  font:inherit;
 }
 
-.visual p{
-font-size:13px;
-line-height:1.9;
-color:rgba(255,255,255,.85);
+button {
+  cursor:pointer;
 }
 
-.form-side{
-display:flex;
-align-items:center;
-justify-content:center;
-padding:45px;
+a {
+  text-decoration:none;
+  color:inherit;
 }
 
-.form-content{width:100%;max-width:380px}
+/* HEADER */
 
-.brand{text-align:center;margin-bottom:32px}
-.brand-mark{
-font-family:'Playfair Display',serif;
-font-size:37px;
-letter-spacing:5px;
-color:#a78957;
-}
-.brand-name{font-size:11px;letter-spacing:5px;margin-top:5px}
-.brand-caption{
-font-size:9px;
-letter-spacing:3px;
-color:#a28b6b;
-margin-top:10px;
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:rgba(250,247,242,.96);
 }
 
-.tabs{
-display:flex;
-border-bottom:1px solid #e7dfd3;
-margin-bottom:26px;
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  letter-spacing:4px;
 }
 
-.tab{
-flex:1;
-border:0;
-background:transparent;
-padding:15px;
-font-family:inherit;
-font-size:11px;
-letter-spacing:2px;
-color:#a69a88;
-cursor:pointer;
-border-bottom:2px solid transparent;
+.logo span {
+  color:var(--gold);
 }
 
-.tab.active{
-color:#9a7949;
-border-bottom-color:#a78957;
+.back-link {
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:.3s;
 }
 
-.heading{
-font-family:'Playfair Display',serif;
-font-size:30px;
-font-weight:400;
-margin-bottom:8px;
+.back-link:hover {
+  color:var(--gold);
 }
 
-.subtitle{
-color:#968b7e;
-font-size:12px;
-line-height:1.7;
-margin-bottom:25px;
+/* MAIN */
+
+.auth-wrapper {
+  min-height:calc(100vh - 82px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:55px 6%;
 }
 
-.field{margin-bottom:16px}
-
-.field label{
-display:block;
-font-size:10px;
-letter-spacing:1.5px;
-margin-bottom:9px;
-color:#74695c;
+.auth-container {
+  width:100%;
+  max-width:1120px;
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--white);
+  box-shadow:0 20px 70px rgba(68,54,46,.09);
+  overflow:hidden;
+  animation:appear .9s ease both;
 }
 
-.field input{
-width:100%;
-padding:14px 13px;
-border:1px solid #e6ded2;
-background:#fffefa;
-outline:none;
-font-family:inherit;
-font-size:12px;
-color:#342c24;
-transition:.3s;
+/* IMAGE PANEL */
+
+.visual-panel {
+  position:relative;
+  min-height:650px;
+  overflow:hidden;
+  background:#e8d8ca;
 }
 
-.field input:focus{
-border-color:#ad9062;
-box-shadow:0 0 0 3px rgba(173,144,98,.08);
+.visual-panel img {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  object-position:center;
+  transition:transform 1.2s ease;
 }
 
-.primary-btn{
-width:100%;
-border:0;
-padding:16px;
-background:#a78957;
-color:white;
-font-family:inherit;
-font-size:10px;
-letter-spacing:3px;
-cursor:pointer;
-margin-top:7px;
-transition:.3s;
+.visual-panel:hover img {
+  transform:scale(1.04);
 }
 
-.primary-btn:hover{background:#826943}
-.primary-btn:disabled{opacity:.6;cursor:wait}
-
-.divider{
-display:flex;
-align-items:center;
-gap:14px;
-margin:22px 0;
-color:#b4a99a;
-font-size:10px;
+.visual-panel::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(40,27,20,.68),
+    rgba(40,27,20,.04) 65%
+  );
 }
 
-.divider:before,.divider:after{
-content:"";
-height:1px;
-background:#e8e0d5;
-flex:1;
+.visual-content {
+  position:absolute;
+  z-index:2;
+  bottom:55px;
+  left:45px;
+  right:35px;
+  color:white;
 }
 
-.google-btn{
-width:100%;
-padding:14px;
-border:1px solid #e6ded2;
-background:transparent;
-color:#51483e;
-font-family:inherit;
-font-size:11px;
-cursor:pointer;
-transition:.3s;
+.visual-label {
+  font-size:9px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#e9cfaa;
+  margin-bottom:20px;
 }
 
-.google-btn:hover{background:#f6f1e9}
-.google-btn:disabled{opacity:.6;cursor:wait}
-
-#message{
-min-height:22px;
-text-align:center;
-font-size:11px;
-margin-top:15px;
-line-height:1.5;
+.visual-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  line-height:1.25;
+  font-weight:400;
 }
 
-.back-link{
-display:block;
-text-align:center;
-margin-top:22px;
-color:#968b7e;
-font-size:10px;
-text-decoration:none;
-letter-spacing:1px;
+.visual-content p {
+  font-size:11px;
+  line-height:2;
+  color:#eee3da;
+  max-width:330px;
+  margin-top:17px;
 }
 
-.back-link:hover{color:#a78957}
-.hidden{display:none!important}
+/* FORM PANEL */
 
-@media(max-width:760px){
-.container{max-width:470px;grid-template-columns:1fr}
-.visual{min-height:230px;padding:28px}
-.visual h1{font-size:37px}
-.visual p{font-size:11px}
-.form-side{padding:35px 24px}
+.form-panel {
+  padding:55px 65px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+
+.form-top {
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.form-eyebrow {
+  font-size:9px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+  font-weight:600;
+}
+
+.form-top h1 {
+  font-family:'Playfair Display',serif;
+  font-size:37px;
+  font-weight:400;
+  line-height:1.3;
+}
+
+.form-top p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:12px;
+  line-height:1.8;
+}
+
+/* TABS */
+
+.auth-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border);
+  margin-bottom:28px;
+}
+
+.auth-tab {
+  background:none;
+  border:0;
+  padding:14px 5px;
+  color:#a99c91;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:2px;
+  position:relative;
+  transition:.3s;
+}
+
+.auth-tab.active {
+  color:var(--brown);
+}
+
+.auth-tab.active::after {
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--gold);
+}
+
+/* FORMS */
+
+.auth-form {
+  display:none;
+  animation:formAppear .4s ease both;
+}
+
+.auth-form.active {
+  display:block;
+}
+
+.field {
+  margin-bottom:18px;
+}
+
+.field label {
+  display:block;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.input-wrap {
+  position:relative;
+}
+
+.field input {
+  width:100%;
+  height:48px;
+  border:1px solid var(--border);
+  background:#fffefa;
+  padding:0 15px;
+  outline:none;
+  color:var(--brown);
+  font-size:12px;
+  transition:.3s;
+}
+
+.field input:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(185,154,104,.09);
+}
+
+.field input::placeholder {
+  color:#b9afa6;
+}
+
+.password-toggle {
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.password-toggle:hover {
+  color:var(--gold);
+}
+
+/* OPTIONS */
+
+.form-options {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:2px 0 22px;
+}
+
+.remember {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.remember input {
+  accent-color:var(--gold);
+}
+
+.forgot {
+  font-size:10px;
+  color:var(--gold);
+}
+
+/* BUTTONS */
+
+.submit-btn {
+  width:100%;
+  height:49px;
+  border:1px solid var(--brown);
+  background:var(--brown);
+  color:white;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.submit-btn:hover {
+  background:var(--gold);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.submit-btn:disabled,
+.google-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* DIVIDER */
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:24px 0;
+  color:#b2a69c;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.divider::before,
+.divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+/* GOOGLE */
+
+.google-btn {
+  width:100%;
+  height:48px;
+  background:white;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--brown);
+  font-size:10px;
+  letter-spacing:.5px;
+  transition:.3s;
+}
+
+.google-btn:hover {
+  border-color:var(--gold);
+  background:#fcfaf7;
+}
+
+.google-icon {
+  width:17px;
+  height:17px;
+}
+
+/* MESSAGE */
+
+.message {
+  min-height:18px;
+  text-align:center;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.terms {
+  text-align:center;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.8;
+  margin-top:23px;
+}
+
+.terms a {
+  color:var(--gold);
+}
+
+/* FOOTER */
+
+.auth-footer {
+  text-align:center;
+  margin-top:25px;
+  font-size:9px;
+  color:#a89b91;
+  letter-spacing:1.5px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes formAppear {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .auth-container {
+    max-width:520px;
+    grid-template-columns:1fr;
+  }
+
+  .visual-panel {
+    min-height:260px;
+    height:260px;
+  }
+
+  .visual-content {
+    left:28px;
+    bottom:25px;
+  }
+
+  .visual-content h2 {
+    font-size:29px;
+  }
+
+  .visual-content p {
+    margin-top:8px;
+  }
+
+  .form-panel {
+    padding:40px 45px;
+  }
+}
+
+@media(max-width:480px) {
+  header {
+    height:70px;
+    padding:0 6%;
+  }
+
+  .logo {
+    font-size:23px;
+  }
+
+  .back-link {
+    font-size:8px;
+  }
+
+  .auth-wrapper {
+    padding:25px 13px;
+  }
+
+  .visual-panel {
+    height:220px;
+    min-height:220px;
+  }
+
+  .visual-content h2 {
+    font-size:25px;
+  }
+
+  .form-panel {
+    padding:35px 23px;
+  }
+
+  .form-top h1 {
+    font-size:32px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+  <a href="https://sites.google.com/view/eithel-d-pegarro/home" class="logo">
+    ÉCLAT<span>.</span>
+  </a>
 
-<section class="visual">
-<div class="visual-content">
-<div class="eyebrow">THE ART OF NATURAL BEAUTY</div>
-<h1>Beauty begins with the way you feel.</h1>
-<p>
-Discover a world where elegance meets simplicity.
-Your journey to timeless beauty starts here.
-</p>
-</div>
-</section>
+  <a href="https://sites.google.com/view/eithel-d-pegarro/home" class="back-link">
+    ← Back to Home
+  </a>
+</header>
 
-<section class="form-side">
-<div class="form-content">
+<main class="auth-wrapper">
 
-<div class="brand">
-<div class="brand-mark">É</div>
-<div class="brand-name">ÉCLAT BEAUTY</div>
-<div class="brand-caption">TIMELESS BEAUTY · NATURAL ELEGANCE</div>
-</div>
+  <div class="auth-container">
 
-<div class="tabs">
-<button type="button" class="tab active" id="signupTab">SIGN UP</button>
-<button type="button" class="tab" id="signinTab">SIGN IN</button>
-</div>
+    <!-- EDITORIAL IMAGE -->
 
-<!-- SIGN UP -->
-<div id="signupSection">
+    <section class="visual-panel">
+      <img
+        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85"
+        alt="ÉCLAT beauty editorial">
 
-<h2 class="heading">Create an account</h2>
-<p class="subtitle">Join ÉCLAT and begin your beauty journey.</p>
+      <div class="visual-content">
+        <div class="visual-label">THE ÉCLAT EXPERIENCE</div>
 
-<form id="signupForm">
+        <h2>Beauty begins<br>with being you.</h2>
 
-<div class="field">
-<label for="fullname">FULL NAME</label>
-<input type="text" id="fullname" placeholder="Enter your full name" autocomplete="name" required>
-</div>
+        <p>
+          Discover your own expression of beauty.
+          Embrace every detail, celebrate your individuality,
+          and make every moment yours.
+        </p>
+      </div>
+    </section>
 
-<div class="field">
-<label for="signupEmail">EMAIL ADDRESS</label>
-<input type="email" id="signupEmail" placeholder="Enter your email" autocomplete="email" required>
-</div>
+    <!-- AUTHENTICATION -->
 
-<div class="field">
-<label for="signupPassword">PASSWORD</label>
-<input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" required>
-</div>
+    <section class="form-panel">
 
-<div class="field">
-<label for="confirmPassword">CONFIRM PASSWORD</label>
-<input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
-</div>
+      <div class="form-top">
+        <div class="form-eyebrow">WELCOME TO ÉCLAT</div>
 
-<button type="submit" class="primary-btn" id="signupBtn">CREATE ACCOUNT</button>
+        <h1 id="formTitle">Welcome Back.</h1>
 
-</form>
+        <p id="formSubtitle">
+          Sign in to continue your beauty journey.
+        </p>
+      </div>
 
-<div class="divider">OR CONTINUE WITH</div>
+      <!-- TABS -->
 
-<button type="button" class="google-btn" id="googleSignup">
-Continue with Google
-</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="signinTab" type="button">
+          SIGN IN
+        </button>
 
-</div>
+        <button class="auth-tab" id="signupTab" type="button">
+          CREATE ACCOUNT
+        </button>
+      </div>
 
-<!-- SIGN IN -->
-<div id="signinSection" class="hidden">
+      <!-- SIGN IN FORM -->
 
-<h2 class="heading">Welcome back</h2>
-<p class="subtitle">Sign in to continue your ÉCLAT experience.</p>
+      <form id="signinForm" class="auth-form active">
 
-<form id="signinForm">
+        <div class="field">
+          <label for="signinEmail">Email Address</label>
+          <input
+            type="email"
+            id="signinEmail"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required>
+        </div>
 
-<div class="field">
-<label for="signinEmail">EMAIL ADDRESS</label>
-<input type="email" id="signinEmail" placeholder="Enter your email" autocomplete="email" required>
-</div>
+        <div class="field">
+          <label for="signinPassword">Password</label>
 
-<div class="field">
-<label for="signinPassword">PASSWORD</label>
-<input type="password" id="signinPassword" placeholder="Enter your password" autocomplete="current-password" required>
-</div>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="signinPassword"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
 
-<button type="submit" class="primary-btn" id="signinBtn">SIGN IN</button>
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="signinPassword">
+              SHOW
+            </button>
+          </div>
+        </div>
 
-</form>
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe" checked>
+            Remember me
+          </label>
 
-<div class="divider">OR CONTINUE WITH</div>
+          <a href="#" class="forgot" id="forgotPassword">
+            Forgot password?
+          </a>
+        </div>
 
-<button type="button" class="google-btn" id="googleSignin">
-Continue with Google
-</button>
+        <button class="submit-btn" id="signinBtn" type="submit">
+          SIGN IN
+        </button>
 
-</div>
+        <div class="divider">OR CONTINUE WITH</div>
 
-<p id="message" role="status" aria-live="polite"></p>
+        <button class="google-btn" id="googleSignin" type="button">
+          <svg class="google-icon" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.7 5.98c4.5-4.17 7.07-10.31 7.07-17.63z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.86.93 7.5 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.82l-7.7-5.98c-2.14 1.45-4.89 2.3-8.21 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google
+        </button>
 
-<a href="https://sites.google.com/view/eithel-d-pegarro/home" class="back-link">
-← BACK TO ÉCLAT BEAUTY
-</a>
+      </form>
 
-</div>
-</section>
-</div>
+      <!-- SIGN UP FORM -->
 
-<script>
-const signupTab=document.getElementById("signupTab");
-const signinTab=document.getElementById("signinTab");
-const signupSection=document.getElementById("signupSection");
-const signinSection=document.getElementById("signinSection");
-const message=document.getElementById("message");
+      <form id="signupForm" class="auth-form">
 
-function switchTab(mode){
-message.textContent="";
-const isSignup=mode==="signup";
-signupSection.classList.toggle("hidden",!isSignup);
-signinSection.classList.toggle("hidden",isSignup);
-signupTab.classList.toggle("active",isSignup);
-signinTab.classList.toggle("active",!isSignup);
+        <div class="field">
+          <label for="fullname">Full Name</label>
+          <input
+            type="text"
+            id="fullname"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="signupEmail">Email Address</label>
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Password</label>
+
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="signupPassword"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="6"
+              required>
+
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="signupPassword">
+              SHOW
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              minlength="6"
+              required>
+
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="confirmPassword">
+              SHOW
+            </button>
+          </div>
+        </div>
+
+        <button class="submit-btn" id="signupBtn" type="submit">
+          CREATE ACCOUNT
+        </button>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <button class="google-btn" id="googleSignup" type="button">
+          <svg class="google-icon" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.7 5.98c4.5-4.17 7.07-10.31 7.07-17.63z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.86.93 7.5 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.82l-7.7-5.98c-2.14 1.45-4.89 2.3-8.21 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Sign up with Google
+        </button>
+
+      </form>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <div class="terms">
+        By continuing, you agree to our
+        <a href="#">Terms of Service</a> and
+        <a href="#">Privacy Policy</a>.
+      </div>
+
+      <div class="auth-footer">
+        ÉCLAT BEAUTY · THE ART OF NATURAL BEAUTY
+      </div>
+
+    </section>
+  </div>
+
+</main>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  sendPasswordResetEmail
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQ4kgqEX68i1jm59OeaiZMxzoOy3Y9WA0",
+  authDomain: "esmiringhoy-3e1da.firebaseapp.com",
+  projectId: "esmiringhoy-3e1da",
+  storageBucket: "esmiringhoy-3e1da.firebasestorage.app",
+  messagingSenderId: "264475212360",
+  appId: "1:264475212360:web:e07c8fec3c278d3976367d",
+  measurementId: "G-YE362HXMQ6"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
+
+const LANDING_PAGE =
+"https://sites.google.com/view/eithel-d-pegarro/home";
+
+// ELEMENTS
+
+const signinForm = document.getElementById("signinForm");
+const signupForm = document.getElementById("signupForm");
+
+const signinTab = document.getElementById("signinTab");
+const signupTab = document.getElementById("signupTab");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+
+const message = document.getElementById("message");
+
+const signinBtn = document.getElementById("signinBtn");
+const signupBtn = document.getElementById("signupBtn");
+
+const googleSignin = document.getElementById("googleSignin");
+const googleSignup = document.getElementById("googleSignup");
+
+// MESSAGE
+
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "#bd5555" : "#a78957";
 }
 
-signupTab.addEventListener("click",()=>switchTab("signup"));
-signinTab.addEventListener("click",()=>switchTab("signin"));
-</script>
+// SWITCH FORMS
 
-<script type="module" src="./script.js"></script>
+function switchForm(mode) {
+
+  const isSignup = mode === "signup";
+
+  signinForm.classList.toggle("active", !isSignup);
+  signupForm.classList.toggle("active", isSignup);
+
+  signinTab.classList.toggle("active", !isSignup);
+  signupTab.classList.toggle("active", isSignup);
+
+  formTitle.textContent = isSignup
+    ? "Create Your Account."
+    : "Welcome Back.";
+
+  formSubtitle.textContent = isSignup
+    ? "Begin your ÉCLAT beauty journey."
+    : "Sign in to continue your beauty journey.";
+
+  showMessage("");
+}
+
+signinTab.addEventListener("click", () => {
+  switchForm("signin");
+});
+
+signupTab.addEventListener("click", () => {
+  switchForm("signup");
+});
+
+// PASSWORD VISIBILITY
+
+document.querySelectorAll(".password-toggle").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const input = document.getElementById(
+      button.dataset.target
+    );
+
+    const visible = input.type === "password";
+
+    input.type = visible ? "text" : "password";
+
+    button.textContent = visible ? "HIDE" : "SHOW";
+
+  });
+
+});
+
+// REDIRECT
+
+function redirectHome() {
+  window.location.replace(LANDING_PAGE);
+}
+
+// EMAIL SIGNUP
+
+signupForm.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const fullname = document.getElementById("fullname").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    showMessage("Passwords do not match.", true);
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.", true);
+    return;
+  }
+
+  try {
+
+    signupBtn.disabled = true;
+    signupBtn.textContent = "CREATING ACCOUNT...";
+
+    await setPersistence(auth, browserLocalPersistence);
+
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(result.user, {
+      displayName: fullname
+    });
+
+    showMessage("Welcome to ÉCLAT! Redirecting...");
+
+    setTimeout(redirectHome, 700);
+
+  } catch (error) {
+
+    console.error(error);
+
+    const errors = {
+      "auth/email-already-in-use":
+        "This email already has an account. Please sign in.",
+      "auth/invalid-email":
+        "Please enter a valid email address.",
+      "auth/weak-password":
+        "Your password is too weak.",
+      "auth/network-request-failed":
+        "Network error. Please check your connection.",
+      "auth/operation-not-allowed":
+        "Email registration is not enabled in Firebase."
+    };
+
+    showMessage(
+      errors[error.code] || "Unable to create account. Please try again.",
+      true
+    );
+
+    signupBtn.disabled = false;
+    signupBtn.textContent = "CREATE ACCOUNT";
+
+  }
+
+});
+
+// EMAIL SIGNIN
+
+signinForm.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const email = document.getElementById("signinEmail").value.trim();
+  const password = document.getElementById("signinPassword").value;
+
+  try {
+
+    signinBtn.disabled = true;
+    signinBtn.textContent = "SIGNING IN...";
+
+    const remember = document.getElementById("rememberMe").checked;
+
+    await setPersistence(
+      auth,
+      remember ? browserLocalPersistence : browserSessionPersistence
+    );
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    showMessage("Welcome back! Redirecting...");
+
+    setTimeout(redirectHome, 700);
+
+  } catch (error) {
+
+    console.error(error);
+
+    const errors = {
+      "auth/invalid-credential":
+        "Incorrect email or password.",
+      "auth/user-not-found":
+        "No account found. Please create an account.",
+      "auth/wrong-password":
+        "Incorrect password.",
+      "auth/invalid-email":
+        "Please enter a valid email address.",
+      "auth/network-request-failed":
+        "Network error. Please try again.",
+      "auth/too-many-requests":
+        "Too many attempts. Please try again later."
+    };
+
+    showMessage(
+      errors[error.code] || "Sign in failed. Please try again.",
+      true
+    );
+
+    signinBtn.disabled = false;
+    signinBtn.textContent = "SIGN IN";
+
+  }
+
+});
+
+// GOOGLE LOGIN
+
+async function googleLogin(button) {
+
+  try {
+
+    button.disabled = true;
+    showMessage("Connecting to Google...");
+
+    await setPersistence(auth, browserLocalPersistence);
+
+    await signInWithPopup(auth, googleProvider);
+
+    showMessage("Google authentication successful!");
+
+    setTimeout(redirectHome, 700);
+
+  } catch (error) {
+
+    console.error("Google error:", error);
+
+    const errors = {
+      "auth/popup-closed-by-user":
+        "Google sign-in was cancelled.",
+      "auth/popup-blocked":
+        "Please allow popups in your browser.",
+      "auth/unauthorized-domain":
+        "This domain is not authorized in Firebase.",
+      "auth/operation-not-allowed":
+        "Google authentication is not enabled in Firebase.",
+      "auth/account-exists-with-different-credential":
+        "An account already exists with this email using another sign-in method.",
+      "auth/network-request-failed":
+        "Network error. Please try again."
+    };
+
+    showMessage(
+      errors[error.code] || "Google authentication failed.",
+      true
+    );
+
+    button.disabled = false;
+
+  }
+
+}
+
+googleSignin.addEventListener("click", () => {
+  googleLogin(googleSignin);
+});
+
+googleSignup.addEventListener("click", () => {
+  googleLogin(googleSignup);
+});
+
+// FORGOT PASSWORD
+
+document.getElementById("forgotPassword").addEventListener("click", async event => {
+
+  event.preventDefault();
+
+  const email = document.getElementById("signinEmail").value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.", true);
+    document.getElementById("signinEmail").focus();
+    return;
+  }
+
+  try {
+
+    await sendPasswordResetEmail(auth, email);
+
+    showMessage("Password reset email sent. Please check your inbox.");
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(
+      "Unable to send reset email. Check your email address and try again.",
+      true
+    );
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
