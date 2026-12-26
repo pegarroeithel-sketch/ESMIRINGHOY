@@ -1,4 +1,4 @@
-
+```javascript
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -28,10 +28,15 @@ const firebaseConfig = {
   measurementId: "G-YE362HXMQ6"
 };
 
+// =====================================
+// INITIALIZE FIREBASE
+// =====================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 const googleProvider = new GoogleAuthProvider();
+
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
@@ -70,7 +75,14 @@ function setLoading(button, loading, originalText) {
   if (!button) return;
 
   button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : originalText;
+
+  if (loading) {
+    button.dataset.originalText = originalText;
+    button.textContent = "PLEASE WAIT...";
+  } else {
+    button.textContent =
+      button.dataset.originalText || originalText;
+  }
 }
 
 // =====================================
@@ -85,14 +97,13 @@ function redirectToLanding() {
   redirectStarted = true;
 
   showMessage(
-    "Authentication successful! Welcome to ÉCLAT BEAUTY.",
+    "Welcome to ÉCLAT BEAUTY! Redirecting...",
     "success"
   );
 
-  // Allow the success message to appear before navigation.
-  setTimeout(() => {
-    window.location.assign(LANDING_PAGE);
-  }, 1500);
+  // Replace the authentication page in browser history.
+  // No unnecessary waiting period.
+  window.location.replace(LANDING_PAGE);
 }
 
 // =====================================
@@ -100,6 +111,8 @@ function redirectToLanding() {
 // =====================================
 
 function getErrorMessage(error) {
+  console.error("Firebase Authentication Error:", error);
+
   const errors = {
     "auth/email-already-in-use":
       "This email already has an account. Please sign in.",
@@ -108,7 +121,7 @@ function getErrorMessage(error) {
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Your password must be at least 6 characters.",
+      "Your password must contain at least 6 characters.",
 
     "auth/invalid-credential":
       "Incorrect email or password.",
@@ -129,14 +142,20 @@ function getErrorMessage(error) {
       "Your Vercel domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "Please enable this sign-in method in Firebase.",
+      "This sign-in method is not enabled in Firebase.",
 
     "auth/network-request-failed":
-      "Network error. Check your internet connection."
+      "Network error. Please check your connection.",
+
+    "auth/cancelled-popup-request":
+      "Another Google sign-in window is already open.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with another sign-in method."
   };
 
   return errors[error.code] ||
-    "Something went wrong: " + error.message;
+    "Authentication failed. " + error.message;
 }
 
 // =====================================
@@ -146,21 +165,13 @@ function getErrorMessage(error) {
 const rememberMe = document.getElementById("rememberMe");
 
 async function applyPersistence() {
-  await setPersistence(
-    auth,
+  const persistence =
     rememberMe && !rememberMe.checked
       ? browserSessionPersistence
-      : browserLocalPersistence
-  );
-}
+      : browserLocalPersistence;
 
-rememberMe?.addEventListener("change", async () => {
-  try {
-    await applyPersistence();
-  } catch (error) {
-    showMessage(getErrorMessage(error));
-  }
-});
+  await setPersistence(auth, persistence);
+}
 
 // =====================================
 // SIGN UP
@@ -170,6 +181,8 @@ const signupForm = document.getElementById("signupForm");
 
 signupForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (redirectStarted) return;
 
   const fullname =
     document.getElementById("fullname").value.trim();
@@ -206,7 +219,11 @@ signupForm?.addEventListener("submit", async (event) => {
     await applyPersistence();
 
     const credential =
-      await createUserWithEmailAndPassword(auth, email, password);
+      await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
     await updateProfile(credential.user, {
       displayName: fullname
@@ -221,13 +238,15 @@ signupForm?.addEventListener("submit", async (event) => {
 });
 
 // =====================================
-// SIGN IN
+// EMAIL SIGN IN
 // =====================================
 
 const signinForm = document.getElementById("signinForm");
 
 signinForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (redirectStarted) return;
 
   const email =
     document.getElementById("signinEmail").value.trim();
@@ -247,9 +266,16 @@ signinForm?.addEventListener("submit", async (event) => {
   try {
     await applyPersistence();
 
-    await signInWithEmailAndPassword(auth, email, password);
+    const credential =
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
-    redirectToLanding();
+    if (credential.user) {
+      redirectToLanding();
+    }
 
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -261,59 +287,98 @@ signinForm?.addEventListener("submit", async (event) => {
 // GOOGLE SIGN IN / SIGN UP
 // =====================================
 
+let googleLoginInProgress = false;
+
 async function googleLogin(button) {
+  if (googleLoginInProgress || redirectStarted) return;
+
+  googleLoginInProgress = true;
+
   setLoading(button, true, "CONTINUE WITH GOOGLE");
 
   try {
     await applyPersistence();
 
-    await signInWithPopup(auth, googleProvider);
+    const result = await signInWithPopup(
+      auth,
+      googleProvider
+    );
+
+    // Verify that Firebase returned an authenticated user.
+    if (!result || !result.user || !result.user.uid) {
+      throw new Error("Google authentication was not completed.");
+    }
+
+    console.log(
+      "Google authentication successful:",
+      result.user.email
+    );
 
     redirectToLanding();
 
   } catch (error) {
+    googleLoginInProgress = false;
+
     showMessage(getErrorMessage(error));
+
     setLoading(button, false, "CONTINUE WITH GOOGLE");
   }
 }
 
-document.getElementById("googleSignup")
-  ?.addEventListener("click", function () {
-    googleLogin(this);
-  });
+// Google Sign Up button
 
-document.getElementById("googleSignin")
-  ?.addEventListener("click", function () {
-    googleLogin(this);
-  });
+const googleSignup = document.getElementById("googleSignup");
+
+googleSignup?.addEventListener("click", (event) => {
+  event.preventDefault();
+  googleLogin(googleSignup);
+});
+
+// Google Sign In button
+
+const googleSignin = document.getElementById("googleSignin");
+
+googleSignin?.addEventListener("click", (event) => {
+  event.preventDefault();
+  googleLogin(googleSignin);
+});
 
 // =====================================
 // FORGOT PASSWORD
 // =====================================
 
-document.getElementById("forgotPassword")
-  ?.addEventListener("click", async (event) => {
-    event.preventDefault();
+const forgotPassword =
+  document.getElementById("forgotPassword");
 
-    const email =
-      document.getElementById("signinEmail").value.trim();
+forgotPassword?.addEventListener("click", async (event) => {
+  event.preventDefault();
 
-    if (!email) {
-      showMessage("Enter your email address first.");
-      return;
-    }
+  const email =
+    document.getElementById("signinEmail").value.trim();
 
-    try {
-      await sendPasswordResetEmail(auth, email);
+  if (!email) {
+    showMessage("Enter your email address first.");
+    return;
+  }
 
-      showMessage(
-        "Password reset instructions have been sent to your email.",
-        "success"
-      );
+  try {
+    await sendPasswordResetEmail(auth, email);
 
-    } catch (error) {
-      showMessage(getErrorMessage(error));
-    }
-  });
+    showMessage(
+      "Password reset instructions have been sent to your email.",
+      "success"
+    );
 
-console.log("ÉCLAT BEAUTY Firebase authentication initialized.");
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+});
+
+// =====================================
+// INITIALIZATION
+// =====================================
+
+console.log(
+  "ÉCLAT BEAUTY Firebase authentication is ready."
+);
+```
