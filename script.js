@@ -7,7 +7,11 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
-  updateProfile
+  updateProfile,
+  sendPasswordResetEmail,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // FIREBASE CONFIGURATION
@@ -24,190 +28,275 @@ const firebaseConfig = {
 // INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-
-// SAME DESTINATION FOR ALL LOGIN METHODS
-const LANDING_PAGE = "https://sites.google.com/view/eithel-d-pegarro/home";
-
-// ELEMENTS
-const signupForm = document.getElementById("signupForm");
-const signinForm = document.getElementById("signinForm");
-
-const fullnameInput = document.getElementById("fullname");
-const signupEmail = document.getElementById("signupEmail");
-const signupPassword = document.getElementById("signupPassword");
-const confirmPassword = document.getElementById("confirmPassword");
-
-const signinEmail = document.getElementById("signinEmail");
-const signinPassword = document.getElementById("signinPassword");
-
-const signupButton = document.getElementById("signupBtn");
-const signinButton = document.getElementById("signinBtn");
-
-const googleSignup = document.getElementById("googleSignup");
-const googleSignin = document.getElementById("googleSignin");
-
-const message = document.getElementById("message");
-
-// MESSAGE FUNCTION
-function showMessage(text, color = "#a78957") {
-  if (!message) return;
-
-  message.textContent = text;
-  message.style.color = color;
-}
-
-// INSTANT REDIRECT
-function redirectHome() {
-  window.location.href = LANDING_PAGE;
-}
-
-// SIGN UP WITH EMAIL
-if (signupForm) {
-  signupForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const fullname = fullnameInput.value.trim();
-    const email = signupEmail.value.trim();
-    const password = signupPassword.value;
-    const confirm = confirmPassword.value;
-
-    if (!fullname || !email || !password || !confirm) {
-      showMessage("Please complete all fields.", "#c94b4b");
-      return;
-    }
-
-    if (password !== confirm) {
-      showMessage("Passwords do not match.", "#c94b4b");
-      return;
-    }
-
-    if (password.length < 6) {
-      showMessage("Password must be at least 6 characters.", "#c94b4b");
-      return;
-    }
-
-    try {
-      signupButton.disabled = true;
-      signupButton.textContent = "CREATING ACCOUNT...";
-
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      await updateProfile(result.user, {
-        displayName: fullname
-      });
-
-      redirectHome();
-
-    } catch (error) {
-      console.error("Signup error:", error);
-
-      const errors = {
-        "auth/email-already-in-use":
-          "This email already has an account. Please sign in.",
-        "auth/invalid-email":
-          "Please enter a valid email address.",
-        "auth/weak-password":
-          "Password must be at least 6 characters.",
-        "auth/network-request-failed":
-          "Network error. Check your connection."
-      };
-
-      showMessage(
-        errors[error.code] || "Signup failed. Please try again.",
-        "#c94b4b"
-      );
-
-      signupButton.disabled = false;
-      signupButton.textContent = "CREATE ACCOUNT";
-    }
-  });
-}
-
-// SIGN IN WITH EMAIL
-if (signinForm) {
-  signinForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = signinEmail.value.trim();
-    const password = signinPassword.value;
-
-    if (!email || !password) {
-      showMessage("Please enter your email and password.", "#c94b4b");
-      return;
-    }
-
-    try {
-      signinButton.disabled = true;
-      signinButton.textContent = "SIGNING IN...";
-
-      await signInWithEmailAndPassword(auth, email, password);
-
-      redirectHome();
-
-    } catch (error) {
-      console.error("Signin error:", error);
-
-      const errors = {
-        "auth/invalid-credential":
-          "Incorrect email or password.",
-        "auth/user-not-found":
-          "No account found. Please sign up.",
-        "auth/wrong-password":
-          "Incorrect password.",
-        "auth/invalid-email":
-          "Please enter a valid email address.",
-        "auth/network-request-failed":
-          "Network error. Check your connection."
-      };
-
-      showMessage(
-        errors[error.code] || "Sign in failed. Please try again.",
-        "#c94b4b"
-      );
-
-      signinButton.disabled = false;
-      signinButton.textContent = "SIGN IN";
-    }
-  });
-}
 
 // GOOGLE AUTHENTICATION
-async function googleLogin(button) {
-  try {
-    button.disabled = true;
-    showMessage("Connecting to Google...");
+const googleProvider = new GoogleAuthProvider();
 
-    await signInWithPopup(auth, googleProvider);
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
 
-    redirectHome();
+// GOOGLE SITES LANDING PAGE
+const LANDING_PAGE =
+  "https://sites.google.com/view/eithel-d-pegarro/home";
 
-  } catch (error) {
-    console.error("Google authentication error:", error);
+// MESSAGE
+function showMessage(text, type = "error") {
+  const box = document.getElementById("message");
 
-    showMessage(
-      "Google authentication failed. Please try again.",
-      "#c94b4b"
-    );
+  if (!box) return;
 
-    button.disabled = false;
+  box.textContent = text;
+  box.style.display = "block";
+  box.style.color =
+    type === "success" ? "#47734f" : "#a33d32";
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+// ERROR HANDLING
+function getErrorMessage(error) {
+  switch (error.code) {
+    case "auth/email-already-in-use":
+      return "This email already has an account. Please sign in.";
+
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+
+    case "auth/weak-password":
+      return "Your password must be at least 6 characters.";
+
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+
+    case "auth/user-not-found":
+      return "No account was found with this email.";
+
+    case "auth/wrong-password":
+      return "Incorrect password. Please try again.";
+
+    case "auth/popup-closed-by-user":
+      return "Google sign-in was cancelled.";
+
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in popup.";
+
+    case "auth/unauthorized-domain":
+      return "This Vercel domain is not authorized in Firebase.";
+
+    case "auth/network-request-failed":
+      return "Network error. Please check your internet connection.";
+
+    case "auth/operation-not-allowed":
+      return "This sign-in method is not enabled in Firebase.";
+
+    default:
+      return "Unable to continue: " + error.message;
   }
 }
 
-// GOOGLE SIGN UP
-if (googleSignup) {
-  googleSignup.addEventListener("click", () => {
-    googleLogin(googleSignup);
-  });
+// BUTTON LOADING
+function setLoading(button, loading, text) {
+  if (!button) return;
+
+  button.disabled = loading;
+  button.textContent = loading ? "PLEASE WAIT..." : text;
 }
 
-// GOOGLE SIGN IN
-if (googleSignin) {
-  googleSignin.addEventListener("click", () => {
-    googleLogin(googleSignin);
-  });
+// PERSISTENCE
+const rememberMe = document.getElementById("rememberMe");
+
+await setPersistence(
+  auth,
+  rememberMe && !rememberMe.checked
+    ? browserSessionPersistence
+    : browserLocalPersistence
+);
+
+// REMEMBER ME SETTING
+rememberMe?.addEventListener("change", async () => {
+  try {
+    await setPersistence(
+      auth,
+      rememberMe.checked
+        ? browserLocalPersistence
+        : browserSessionPersistence
+    );
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+});
+
+// ======================================
+// CREATE ACCOUNT
+// ======================================
+
+const signupForm = document.getElementById("signupForm");
+
+signupForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const fullname =
+    document.getElementById("fullname").value.trim();
+
+  const email =
+    document.getElementById("signupEmail").value.trim();
+
+  const password =
+    document.getElementById("signupPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  const button = document.getElementById("signupBtn");
+
+  if (!fullname || !email || !password || !confirmPassword) {
+    showMessage("Please complete all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.");
+    return;
+  }
+
+  setLoading(button, true, "CREATE ACCOUNT");
+
+  try {
+    const credential =
+      await createUserWithEmailAndPassword(auth, email, password);
+
+    await updateProfile(credential.user, {
+      displayName: fullname
+    });
+
+    showMessage(
+      "Welcome to ÉCLAT BEAUTY! Redirecting...",
+      "success"
+    );
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    setLoading(button, false, "CREATE ACCOUNT");
+  }
+});
+
+// ======================================
+// SIGN IN
+// ======================================
+
+const signinForm = document.getElementById("signinForm");
+
+signinForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email =
+    document.getElementById("signinEmail").value.trim();
+
+  const password =
+    document.getElementById("signinPassword").value;
+
+  const button = document.getElementById("signinBtn");
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  setLoading(button, true, "SIGN IN");
+
+  try {
+    const persistence = rememberMe && !rememberMe.checked
+      ? browserSessionPersistence
+      : browserLocalPersistence;
+
+    await setPersistence(auth, persistence);
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    showMessage("Welcome back! Redirecting...", "success");
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    setLoading(button, false, "SIGN IN");
+  }
+});
+
+// ======================================
+// GOOGLE SIGN IN / SIGN UP
+// ======================================
+
+async function googleLogin(button) {
+  setLoading(button, true, "CONTINUE WITH GOOGLE");
+
+  try {
+    const persistence = rememberMe && !rememberMe.checked
+      ? browserSessionPersistence
+      : browserLocalPersistence;
+
+    await setPersistence(auth, persistence);
+
+    await signInWithPopup(auth, googleProvider);
+
+    showMessage("Google authentication successful!", "success");
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    setLoading(button, false, "CONTINUE WITH GOOGLE");
+  }
 }
+
+document.getElementById("googleSignup")
+  ?.addEventListener("click", function () {
+    googleLogin(this);
+  });
+
+document.getElementById("googleSignin")
+  ?.addEventListener("click", function () {
+    googleLogin(this);
+  });
+
+// ======================================
+// FORGOT PASSWORD
+// ======================================
+
+const forgotPassword =
+  document.getElementById("forgotPassword");
+
+forgotPassword?.addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  const email =
+    document.getElementById("signinEmail").value.trim();
+
+  if (!email) {
+    showMessage("Please enter your email address first.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+
+    showMessage(
+      "Password reset instructions have been sent to your email.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+});
