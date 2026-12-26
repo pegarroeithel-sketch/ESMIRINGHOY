@@ -14,7 +14,10 @@ import {
   browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+// =====================================
 // FIREBASE CONFIGURATION
+// =====================================
+
 const firebaseConfig = {
   apiKey: "AIzaSyDQ4kgqEX68i1jm59OeaiZMxzoOy3Y9WA0",
   authDomain: "esmiringhoy-3e1da.firebaseapp.com",
@@ -25,114 +28,143 @@ const firebaseConfig = {
   measurementId: "G-YE362HXMQ6"
 };
 
-// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// GOOGLE AUTHENTICATION
 const googleProvider = new GoogleAuthProvider();
-
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// GOOGLE SITES LANDING PAGE
+// =====================================
+// WEBSITE URLS
+// =====================================
+
 const LANDING_PAGE =
   "https://sites.google.com/view/eithel-d-pegarro/home";
 
-// MESSAGE
-function showMessage(text, type = "error") {
+// =====================================
+// MESSAGE HANDLER
+// =====================================
+
+function showMessage(message, type = "error") {
   const box = document.getElementById("message");
 
-  if (!box) return;
+  if (!box) {
+    console.log(message);
+    return;
+  }
 
-  box.textContent = text;
+  box.textContent = message;
   box.style.display = "block";
+
   box.style.color =
     type === "success" ? "#47734f" : "#a33d32";
-
-  box.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
 }
 
-// ERROR HANDLING
-function getErrorMessage(error) {
-  switch (error.code) {
-    case "auth/email-already-in-use":
-      return "This email already has an account. Please sign in.";
-
-    case "auth/invalid-email":
-      return "Please enter a valid email address.";
-
-    case "auth/weak-password":
-      return "Your password must be at least 6 characters.";
-
-    case "auth/invalid-credential":
-      return "Incorrect email or password.";
-
-    case "auth/user-not-found":
-      return "No account was found with this email.";
-
-    case "auth/wrong-password":
-      return "Incorrect password. Please try again.";
-
-    case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled.";
-
-    case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in popup.";
-
-    case "auth/unauthorized-domain":
-      return "This Vercel domain is not authorized in Firebase.";
-
-    case "auth/network-request-failed":
-      return "Network error. Please check your internet connection.";
-
-    case "auth/operation-not-allowed":
-      return "This sign-in method is not enabled in Firebase.";
-
-    default:
-      return "Unable to continue: " + error.message;
-  }
-}
-
+// =====================================
 // BUTTON LOADING
-function setLoading(button, loading, text) {
+// =====================================
+
+function setLoading(button, loading, originalText) {
   if (!button) return;
 
   button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : text;
+  button.textContent = loading ? "PLEASE WAIT..." : originalText;
 }
 
-// PERSISTENCE
+// =====================================
+// REDIRECT HANDLER
+// =====================================
+
+let redirectStarted = false;
+
+function redirectToLanding() {
+  if (redirectStarted) return;
+
+  redirectStarted = true;
+
+  showMessage(
+    "Authentication successful! Welcome to ÉCLAT BEAUTY.",
+    "success"
+  );
+
+  // Allow the success message to appear before navigation.
+  setTimeout(() => {
+    window.location.assign(LANDING_PAGE);
+  }, 1500);
+}
+
+// =====================================
+// ERROR HANDLER
+// =====================================
+
+function getErrorMessage(error) {
+  const errors = {
+    "auth/email-already-in-use":
+      "This email already has an account. Please sign in.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Your password must be at least 6 characters.",
+
+    "auth/invalid-credential":
+      "Incorrect email or password.",
+
+    "auth/user-not-found":
+      "No account was found with this email.",
+
+    "auth/wrong-password":
+      "Incorrect password.",
+
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the Google sign-in popup.",
+
+    "auth/unauthorized-domain":
+      "Your Vercel domain is not authorized in Firebase.",
+
+    "auth/operation-not-allowed":
+      "Please enable this sign-in method in Firebase.",
+
+    "auth/network-request-failed":
+      "Network error. Check your internet connection."
+  };
+
+  return errors[error.code] ||
+    "Something went wrong: " + error.message;
+}
+
+// =====================================
+// AUTHENTICATION PERSISTENCE
+// =====================================
+
 const rememberMe = document.getElementById("rememberMe");
 
-await setPersistence(
-  auth,
-  rememberMe && !rememberMe.checked
-    ? browserSessionPersistence
-    : browserLocalPersistence
-);
+async function applyPersistence() {
+  await setPersistence(
+    auth,
+    rememberMe && !rememberMe.checked
+      ? browserSessionPersistence
+      : browserLocalPersistence
+  );
+}
 
-// REMEMBER ME SETTING
 rememberMe?.addEventListener("change", async () => {
   try {
-    await setPersistence(
-      auth,
-      rememberMe.checked
-        ? browserLocalPersistence
-        : browserSessionPersistence
-    );
+    await applyPersistence();
   } catch (error) {
     showMessage(getErrorMessage(error));
   }
 });
 
-// ======================================
-// CREATE ACCOUNT
-// ======================================
+// =====================================
+// SIGN UP
+// =====================================
 
 const signupForm = document.getElementById("signupForm");
 
@@ -154,7 +186,7 @@ signupForm?.addEventListener("submit", async (event) => {
   const button = document.getElementById("signupBtn");
 
   if (!fullname || !email || !password || !confirmPassword) {
-    showMessage("Please complete all fields.");
+    showMessage("Please complete all required fields.");
     return;
   }
 
@@ -164,13 +196,15 @@ signupForm?.addEventListener("submit", async (event) => {
   }
 
   if (password !== confirmPassword) {
-    showMessage("Passwords do not match.");
+    showMessage("Your passwords do not match.");
     return;
   }
 
   setLoading(button, true, "CREATE ACCOUNT");
 
   try {
+    await applyPersistence();
+
     const credential =
       await createUserWithEmailAndPassword(auth, email, password);
 
@@ -178,12 +212,7 @@ signupForm?.addEventListener("submit", async (event) => {
       displayName: fullname
     });
 
-    showMessage(
-      "Welcome to ÉCLAT BEAUTY! Redirecting...",
-      "success"
-    );
-
-    window.location.replace(LANDING_PAGE);
+    redirectToLanding();
 
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -191,9 +220,9 @@ signupForm?.addEventListener("submit", async (event) => {
   }
 });
 
-// ======================================
+// =====================================
 // SIGN IN
-// ======================================
+// =====================================
 
 const signinForm = document.getElementById("signinForm");
 
@@ -216,17 +245,11 @@ signinForm?.addEventListener("submit", async (event) => {
   setLoading(button, true, "SIGN IN");
 
   try {
-    const persistence = rememberMe && !rememberMe.checked
-      ? browserSessionPersistence
-      : browserLocalPersistence;
-
-    await setPersistence(auth, persistence);
+    await applyPersistence();
 
     await signInWithEmailAndPassword(auth, email, password);
 
-    showMessage("Welcome back! Redirecting...", "success");
-
-    window.location.replace(LANDING_PAGE);
+    redirectToLanding();
 
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -234,25 +257,19 @@ signinForm?.addEventListener("submit", async (event) => {
   }
 });
 
-// ======================================
+// =====================================
 // GOOGLE SIGN IN / SIGN UP
-// ======================================
+// =====================================
 
 async function googleLogin(button) {
   setLoading(button, true, "CONTINUE WITH GOOGLE");
 
   try {
-    const persistence = rememberMe && !rememberMe.checked
-      ? browserSessionPersistence
-      : browserLocalPersistence;
-
-    await setPersistence(auth, persistence);
+    await applyPersistence();
 
     await signInWithPopup(auth, googleProvider);
 
-    showMessage("Google authentication successful!", "success");
-
-    window.location.replace(LANDING_PAGE);
+    redirectToLanding();
 
   } catch (error) {
     showMessage(getErrorMessage(error));
@@ -270,33 +287,33 @@ document.getElementById("googleSignin")
     googleLogin(this);
   });
 
-// ======================================
+// =====================================
 // FORGOT PASSWORD
-// ======================================
+// =====================================
 
-const forgotPassword =
-  document.getElementById("forgotPassword");
+document.getElementById("forgotPassword")
+  ?.addEventListener("click", async (event) => {
+    event.preventDefault();
 
-forgotPassword?.addEventListener("click", async (event) => {
-  event.preventDefault();
+    const email =
+      document.getElementById("signinEmail").value.trim();
 
-  const email =
-    document.getElementById("signinEmail").value.trim();
+    if (!email) {
+      showMessage("Enter your email address first.");
+      return;
+    }
 
-  if (!email) {
-    showMessage("Please enter your email address first.");
-    return;
-  }
+    try {
+      await sendPasswordResetEmail(auth, email);
 
-  try {
-    await sendPasswordResetEmail(auth, email);
+      showMessage(
+        "Password reset instructions have been sent to your email.",
+        "success"
+      );
 
-    showMessage(
-      "Password reset instructions have been sent to your email.",
-      "success"
-    );
+    } catch (error) {
+      showMessage(getErrorMessage(error));
+    }
+  });
 
-  } catch (error) {
-    showMessage(getErrorMessage(error));
-  }
-});
+console.log("ÉCLAT BEAUTY Firebase authentication initialized.");
