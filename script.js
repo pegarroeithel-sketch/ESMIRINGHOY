@@ -26,7 +26,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-// ONE REDIRECT DESTINATION FOR ALL LOGIN METHODS
+// SAME DESTINATION FOR ALL LOGIN METHODS
 const LANDING_PAGE = "https://sites.google.com/view/eithel-d-pegarro/home";
 
 // ELEMENTS
@@ -57,13 +57,9 @@ function showMessage(text, color = "#a78957") {
   message.style.color = color;
 }
 
-// UNIVERSAL REDIRECT
+// INSTANT REDIRECT
 function redirectHome() {
-  showMessage("Welcome to ÉCLAT! Redirecting...", "#a78957");
-
-  setTimeout(() => {
-    window.location.assign(LANDING_PAGE);
-  }, 1200);
+  window.location.href = LANDING_PAGE;
 }
 
 // SIGN UP WITH EMAIL
