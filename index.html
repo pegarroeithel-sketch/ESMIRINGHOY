@@ -2,390 +2,773 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171512">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171512">
 
-  <title>ÉCLAT | Create Account</title>
+<title>ÉCLAT | Create Account</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --black:#171512;
+  --panel:#201d19;
+  --input:#29251f;
+  --gold:#b89a6a;
+  --light-gold:#d7bd91;
+  --cream:#f5f0e8;
+  --muted:#aaa198;
+  --border:#494137;
+}
 
-    body {
-      min-height: 100vh;
-      background: #171512;
-      color: #f5f0e8;
-      font-family: 'DM Sans', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px 20px;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    .container {
-      width: 100%;
-      max-width: 1050px;
-      min-height: 650px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #201d19;
-      border: 1px solid rgba(198,169,120,.2);
-      overflow: hidden;
-      animation: appear .8s ease;
-    }
+html {
+  scroll-behavior:smooth;
+}
 
-    .visual {
-      position: relative;
-      min-height: 650px;
-      background:
-        linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.7)),
-        url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85')
-        center/cover;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 45px;
-    }
+body {
+  min-height:100vh;
+  background:var(--black);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 20px;
+  overflow-x:hidden;
+  position:relative;
+  isolation:isolate;
+}
 
-    .visual-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      letter-spacing: 7px;
-    }
+/* BACKGROUND ATMOSPHERE */
 
-    .visual-text h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(40px, 5vw, 65px);
-      line-height: .98;
-      font-weight: 400;
-      margin-bottom: 20px;
-    }
+body::before,
+body::after {
+  content:"";
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:-1;
+}
 
-    .visual-text p {
-      color: #e0d6c6;
-      font-size: 12px;
-      letter-spacing: 2px;
-      line-height: 2;
-      text-transform: uppercase;
-    }
+body::before {
+  background:#b89a6a;
+  top:-180px;
+  left:-150px;
+  animation:ambientOne 12s ease-in-out infinite alternate;
+}
 
-    .form-section {
-      padding: 65px 55px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+body::after {
+  background:#806044;
+  right:-160px;
+  bottom:-180px;
+  animation:ambientTwo 15s ease-in-out infinite alternate;
+}
 
-    .eyebrow {
-      color: #b89a6a;
-      letter-spacing: 4px;
-      font-size: 10px;
-      margin-bottom: 15px;
-    }
+@keyframes ambientOne {
+  from { transform:translate(0,0); }
+  to { transform:translate(100px,100px); }
+}
 
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
+@keyframes ambientTwo {
+  from { transform:translate(0,0); }
+  to { transform:translate(-100px,-80px); }
+}
 
-    .subtitle {
-      color: #aaa198;
-      font-size: 12px;
-      margin-bottom: 35px;
-      line-height: 1.8;
-    }
+/* MAIN CONTAINER */
 
-    .field {
-      margin-bottom: 18px;
-    }
+.container {
+  width:100%;
+  max-width:1050px;
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--panel);
+  border:1px solid rgba(198,169,120,.2);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 30px 100px rgba(0,0,0,.35);
+  animation:containerEntrance 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
 
-    label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      margin-bottom: 9px;
-      color: #c8bda9;
-    }
+@keyframes containerEntrance {
+  from {
+    opacity:0;
+    transform:translateY(35px) scale(.985);
+    filter:blur(5px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
 
-    input {
-      width: 100%;
-      padding: 15px;
-      background: #29251f;
-      border: 1px solid #494137;
-      outline: none;
-      color: white;
-      font-family: inherit;
-      font-size: 13px;
-      transition: .3s;
-    }
+/* IMAGE SIDE */
 
-    input:focus {
-      border-color: #b89a6a;
-      background: #302a22;
-    }
+.visual {
+  position:relative;
+  min-height:650px;
+  background:
+    linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85')
+    center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:45px;
+  overflow:hidden;
+}
 
-    input::placeholder {
-      color: #81786e;
-    }
+.visual::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255,255,255,.08) 50%,
+    transparent 70%
+  );
+  transform:translateX(-120%);
+  animation:imageShimmer 2s ease 1s both;
+  pointer-events:none;
+}
 
-    .password-wrap {
-      position: relative;
-    }
+@keyframes imageShimmer {
+  to { transform:translateX(120%); }
+}
 
-    .toggle-password {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #b89a6a;
-      cursor: pointer;
-      font-size: 11px;
-      background: none;
-      border: none;
-    }
+.visual-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  letter-spacing:7px;
+  position:relative;
+  z-index:1;
+  animation:fadeDown .9s .4s both;
+}
 
-    .submit-btn {
-      width: 100%;
-      padding: 17px;
-      margin-top: 10px;
-      background: #b89a6a;
-      color: #171512;
-      border: 1px solid #b89a6a;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      transition: .3s;
-    }
+.visual-text {
+  position:relative;
+  z-index:1;
+  animation:fadeUp .9s .7s both;
+}
 
-    .submit-btn:hover {
-      background: transparent;
-      color: #d0b78f;
-    }
+.visual-text h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,65px);
+  line-height:.98;
+  font-weight:400;
+  margin-bottom:20px;
+}
 
-    .submit-btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
+.visual-text p {
+  color:#e0d6c6;
+  font-size:12px;
+  letter-spacing:2px;
+  line-height:2;
+  text-transform:uppercase;
+}
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      color: #82786d;
-      font-size: 10px;
-      margin: 25px 0;
-    }
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-15px); }
+  to { opacity:1; transform:translateY(0); }
+}
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #494137;
-    }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
 
-    .google-btn {
-      width: 100%;
-      padding: 15px;
-      background: transparent;
-      color: #eee6da;
-      border: 1px solid #494137;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 12px;
-      transition: .3s;
-    }
+/* FORM SIDE */
 
-    .google-btn:hover {
-      border-color: #b89a6a;
-    }
+.form-section {
+  padding:65px 55px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
 
-    .login {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 12px;
-      color: #a79c90;
-    }
+.form-section > * {
+  animation:formEntrance .8s both;
+}
 
-    .login a,
-    .back-link {
-      color: #c6a978;
-      text-decoration: none;
-    }
+.form-section > *:nth-child(1) { animation-delay:.35s; }
+.form-section > *:nth-child(2) { animation-delay:.43s; }
+.form-section > *:nth-child(3) { animation-delay:.51s; }
+.form-section > *:nth-child(4) { animation-delay:.59s; }
+.form-section > *:nth-child(5) { animation-delay:.67s; }
+.form-section > *:nth-child(6) { animation-delay:.75s; }
+.form-section > *:nth-child(7) { animation-delay:.83s; }
+.form-section > *:nth-child(8) { animation-delay:.91s; }
+.form-section > *:nth-child(9) { animation-delay:.99s; }
+.form-section > *:nth-child(10) { animation-delay:1.07s; }
 
-    .login a:hover,
-    .back-link:hover {
-      text-decoration: underline;
-    }
+@keyframes formEntrance {
+  from {
+    opacity:0;
+    transform:translateY(18px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
 
-    .back-link {
-      display: inline-block;
-      text-align: center;
-      margin-top: 22px;
-      font-size: 11px;
-    }
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:10px;
+  margin-bottom:15px;
+}
 
-    #message {
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 15px;
-      text-align: center;
-      min-height: 18px;
-    }
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;
+  font-weight:500;
+  margin-bottom:10px;
+}
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:35px;
+  line-height:1.8;
+}
 
-    @media(max-width: 760px) {
-      .container {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-      }
+/* INPUTS */
 
-      .visual {
-        min-height: 230px;
-        padding: 25px;
-      }
+.field {
+  margin-bottom:18px;
+}
 
-      .visual-text h2 {
-        font-size: 38px;
-      }
+label {
+  display:block;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:9px;
+  color:#c8bda9;
+  transition:color .3s;
+}
 
-      .form-section {
-        padding: 40px 28px;
-      }
+.field:focus-within label {
+  color:var(--light-gold);
+}
 
-      h1 {
-        font-size: 40px;
-      }
-    }
-  </style>
+input {
+  width:100%;
+  padding:15px;
+  background:var(--input);
+  border:1px solid var(--border);
+  outline:none;
+  color:white;
+  font-family:inherit;
+  font-size:13px;
+  transition:
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+}
+
+input:focus {
+  border-color:var(--gold);
+  background:#302a22;
+  box-shadow:0 0 0 3px rgba(184,154,106,.09);
+}
+
+input::placeholder {
+  color:#81786e;
+  transition:opacity .3s;
+}
+
+input:focus::placeholder {
+  opacity:.45;
+}
+
+.password-wrap {
+  position:relative;
+}
+
+.password-wrap input {
+  padding-right:65px;
+}
+
+.toggle-password {
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  cursor:pointer;
+  font-size:11px;
+  background:none;
+  border:none;
+  transition:color .3s;
+}
+
+.toggle-password:hover {
+  color:white;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.submit-btn {
+  width:100%;
+  padding:17px;
+  margin-top:10px;
+  background:var(--gold);
+  color:var(--black);
+  border:1px solid var(--gold);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:3px;
+  transition:
+    background .35s ease,
+    color .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.submit-btn::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(
+    100deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+  );
+  transition:left .65s ease;
+}
+
+.submit-btn:hover::before {
+  left:120%;
+}
+
+.submit-btn:hover {
+  background:transparent;
+  color:var(--light-gold);
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(184,154,106,.12);
+}
+
+.submit-btn:active {
+  transform:scale(.985);
+}
+
+.submit-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* DIVIDER */
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:#82786d;
+  font-size:10px;
+  margin:25px 0;
+}
+
+.divider::before,
+.divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn {
+  width:100%;
+  padding:15px;
+  background:transparent;
+  color:#eee6da;
+  border:1px solid var(--border);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:12px;
+  transition:
+    border-color .35s,
+    background .35s,
+    transform .35s,
+    color .35s;
+}
+
+.google-btn:hover {
+  border-color:var(--gold);
+  background:rgba(184,154,106,.07);
+  color:var(--light-gold);
+  transform:translateY(-2px);
+}
+
+.google-btn:active {
+  transform:scale(.985);
+}
+
+/* MESSAGE */
+
+#message {
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+  text-align:center;
+  min-height:18px;
+  transition:opacity .3s, transform .3s;
+}
+
+#message.message-update {
+  animation:messageReveal .45s ease both;
+}
+
+@keyframes messageReveal {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* LINKS */
+
+.login {
+  text-align:center;
+  margin-top:28px;
+  font-size:12px;
+  color:#a79c90;
+}
+
+.login a,
+.back-link {
+  color:#c6a978;
+  text-decoration:none;
+  transition:color .3s;
+}
+
+.login a:hover,
+.back-link:hover {
+  color:white;
+}
+
+.back-link {
+  display:inline-block;
+  text-align:center;
+  margin-top:22px;
+  font-size:11px;
+}
+
+/* PAGE TRANSITION OVERLAY */
+
+.transition-screen {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--black);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .45s ease, visibility .45s ease;
+}
+
+.transition-screen span {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  letter-spacing:9px;
+  color:var(--light-gold);
+  opacity:0;
+  transform:translateY(12px);
+  transition:all .4s ease;
+}
+
+body.page-leaving .transition-screen {
+  opacity:1;
+  visibility:visible;
+  pointer-events:all;
+}
+
+body.page-leaving .transition-screen span {
+  opacity:1;
+  transform:translateY(0);
+}
+
+body.page-leaving .container {
+  opacity:0;
+  transform:scale(.985);
+  transition:opacity .35s ease, transform .35s ease;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+  body {
+    padding:20px 14px;
+  }
+
+  .container {
+    grid-template-columns:1fr;
+    max-width:480px;
+    min-height:auto;
+  }
+
+  .visual {
+    min-height:230px;
+    padding:25px;
+  }
+
+  .visual-text h2 {
+    font-size:38px;
+  }
+
+  .form-section {
+    padding:40px 28px;
+  }
+
+  h1 {
+    font-size:40px;
+  }
+}
+
+@media(max-width:420px) {
+  .form-section {
+    padding:35px 22px;
+  }
+
+  .visual {
+    min-height:200px;
+  }
+
+  .visual-logo {
+    font-size:25px;
+  }
+
+  .visual-text h2 {
+    font-size:34px;
+  }
+
+  h1 {
+    font-size:37px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<main class="container">
 
-    <section class="visual">
-      <div class="visual-logo">ÉCLAT</div>
+  <section class="visual">
+    <div class="visual-logo">ÉCLAT</div>
 
-      <div class="visual-text">
-        <h2>Elegance<br>is an art.</h2>
-        <p>A world of timeless sophistication.</p>
+    <div class="visual-text">
+      <h2>Elegance<br>is an art.</h2>
+      <p>A world of timeless sophistication.</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+
+    <p class="eyebrow">WELCOME TO ÉCLAT</p>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+      Begin your journey with ÉCLAT.<br>
+      Create an account to get started.
+    </p>
+
+    <form id="signupForm">
+
+      <div class="field">
+        <label for="fullname">FULL NAME</label>
+        <input
+          type="text"
+          id="fullname"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required>
       </div>
-    </section>
 
-    <section class="form-section">
+      <div class="field">
+        <label for="email">EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required>
+      </div>
 
-      <p class="eyebrow">WELCOME TO ÉCLAT</p>
-
-      <h1>Create Account</h1>
-
-      <p class="subtitle">
-        Begin your journey with ÉCLAT.<br>
-        Create an account to get started.
-      </p>
-
-      <form id="signupForm">
-
-        <div class="field">
-          <label for="fullname">FULL NAME</label>
+      <div class="field">
+        <label for="password">PASSWORD</label>
+        <div class="password-wrap">
           <input
-            type="text"
-            id="fullname"
-            placeholder="Enter your full name"
-            autocomplete="name"
+            type="password"
+            id="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            minlength="6"
             required>
+          <button type="button" class="toggle-password"
+            data-target="password">SHOW</button>
         </div>
+      </div>
 
-        <div class="field">
-          <label for="email">EMAIL ADDRESS</label>
+      <div class="field">
+        <label for="confirmPassword">CONFIRM PASSWORD</label>
+        <div class="password-wrap">
           <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            autocomplete="email"
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            autocomplete="new-password"
             required>
+          <button type="button" class="toggle-password"
+            data-target="confirmPassword">SHOW</button>
         </div>
+      </div>
 
-        <div class="field">
-          <label for="password">PASSWORD</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="password"
-              placeholder="Create a password"
-              autocomplete="new-password"
-              minlength="6"
-              required>
-            <button type="button" class="toggle-password"
-              data-target="password">SHOW</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="confirmPassword">CONFIRM PASSWORD</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder="Confirm your password"
-              autocomplete="new-password"
-              required>
-            <button type="button" class="toggle-password"
-              data-target="confirmPassword">SHOW</button>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="signupBtn">
-          CREATE ACCOUNT
-        </button>
-
-      </form>
-
-      <div class="divider">OR</div>
-
-      <button class="google-btn" id="googleSignup">
-        Continue with Google
+      <button type="submit" class="submit-btn" id="signupBtn">
+        CREATE ACCOUNT
       </button>
 
-      <p id="message" role="status" aria-live="polite"></p>
+    </form>
 
-      <p class="login">
-        Already have an account?
-        <a href="login.html">Sign In</a>
-      </p>
+    <div class="divider">OR</div>
 
-      <a href="https://sites.google.com/view/eithel-d-pegarro/home"
-         class="back-link">
-        ← BACK TO HOME
-      </a>
+    <button class="google-btn" id="googleSignup" type="button">
+      Continue with Google
+    </button>
 
-    </section>
+    <p id="message" role="status" aria-live="polite"></p>
 
-  </main>
+    <p class="login">
+      Already have an account?
+      <a href="login.html">Sign In</a>
+    </p>
 
-  <script type="module" src="script.js"></script>
+    <a href="https://sites.google.com/view/eithel-d-pegarro/home"
+       class="back-link">
+      ← BACK TO HOME
+    </a>
+
+  </section>
+
+</main>
+
+<div class="transition-screen" aria-hidden="true">
+  <span>ÉCLAT</span>
+</div>
+
+<script>
+/* SMOOTH PAGE TRANSITIONS */
+
+document.querySelectorAll('a[href]').forEach(link => {
+  link.addEventListener('click', function(event) {
+
+    const destination = this.href;
+
+    if (
+      this.target === "_blank" ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+
+    event.preventDefault();
+
+    document.body.classList.add("page-leaving");
+
+    setTimeout(() => {
+      window.location.href = destination;
+    }, 450);
+
+  });
+});
+
+/* PASSWORD VISIBILITY */
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+  button.addEventListener("click", () => {
+
+    const target = document.getElementById(
+      button.dataset.target
+    );
+
+    const isPassword = target.type === "password";
+
+    target.type = isPassword ? "text" : "password";
+    button.textContent = isPassword ? "HIDE" : "SHOW";
+
+  });
+});
+
+/* ANIMATE FIREBASE STATUS MESSAGES */
+
+const messageElement = document.getElementById("message");
+
+const messageObserver = new MutationObserver(() => {
+  messageElement.classList.remove("message-update");
+
+  void messageElement.offsetWidth;
+
+  if (messageElement.textContent.trim()) {
+    messageElement.classList.add("message-update");
+  }
+});
+
+messageObserver.observe(messageElement, {
+  childList:true,
+  characterData:true,
+  subtree:true
+});
+</script>
+
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
