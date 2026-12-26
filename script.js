@@ -4,12 +4,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth,
   createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyDQ4kgqEX68i1jm59OeaiZMxzoOy3Y9WA0",
   authDomain: "esmiringhoy-3e1da.firebaseapp.com",
@@ -20,25 +21,30 @@ const firebaseConfig = {
   measurementId: "G-YE362HXMQ6"
 };
 
-// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-const LANDING_PAGE =
-  "https://sites.google.com/view/eithel-d-pegarro/home";
+const LANDING_PAGE = "https://sites.google.com/view/eithel-d-pegarro/home";
 
 // ELEMENTS
 const signupForm = document.getElementById("signupForm");
+const signinForm = document.getElementById("signinForm");
+
 const fullnameInput = document.getElementById("fullname");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirmPassword");
-const googleButton = document.getElementById("googleSignup");
-const message = document.getElementById("message");
-const signupButton = document.getElementById("signupBtn");
 
-// SHOW MESSAGE
+const googleButton = document.getElementById("googleSignup");
+const googleSigninButton = document.getElementById("googleSignin");
+
+const signupButton = document.getElementById("signupBtn");
+const signinButton = document.getElementById("signinBtn");
+
+const message = document.getElementById("message");
+
+// MESSAGE
 function showMessage(text, color = "#b8955b") {
   if (message) {
     message.textContent = text;
@@ -46,7 +52,7 @@ function showMessage(text, color = "#b8955b") {
   }
 }
 
-// REDIRECT AFTER SUCCESS
+// REDIRECT
 function redirectHome() {
   showMessage("Welcome to ÉCLAT! Redirecting...", "#b8955b");
 
@@ -55,7 +61,7 @@ function redirectHome() {
   }, 1200);
 }
 
-// EMAIL SIGNUP
+// SIGN UP WITH EMAIL
 if (signupForm) {
   signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -86,27 +92,30 @@ if (signupForm) {
         signupButton.textContent = "CREATING ACCOUNT...";
       }
 
-      const userCredential =
-        await createUserWithEmailAndPassword(auth, email, password);
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
-      await updateProfile(userCredential.user, {
+      await updateProfile(result.user, {
         displayName: fullname
       });
 
       redirectHome();
 
     } catch (error) {
-      console.error("Signup error:", error);
+      console.error(error);
 
       const errors = {
         "auth/email-already-in-use":
-          "This email already has an account. Please sign in.",
+          "Account already exists. Please sign in.",
         "auth/invalid-email":
-          "Please enter a valid email address.",
+          "Please enter a valid email.",
         "auth/weak-password":
-          "Please choose a stronger password.",
+          "Password must be at least 6 characters.",
         "auth/network-request-failed":
-          "Network error. Please check your internet connection."
+          "Check your internet connection."
       };
 
       showMessage(
@@ -122,7 +131,59 @@ if (signupForm) {
   });
 }
 
-// GOOGLE SIGNUP
+// SIGN IN WITH EMAIL
+if (signinForm) {
+  signinForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = emailInput?.value.trim();
+    const password = passwordInput?.value;
+
+    if (!email || !password) {
+      showMessage("Enter your email and password.", "#c94b4b");
+      return;
+    }
+
+    try {
+      if (signinButton) {
+        signinButton.disabled = true;
+        signinButton.textContent = "SIGNING IN...";
+      }
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+      redirectHome();
+
+    } catch (error) {
+      console.error(error);
+
+      const errors = {
+        "auth/invalid-credential":
+          "Incorrect email or password.",
+        "auth/user-not-found":
+          "No account found. Please sign up.",
+        "auth/wrong-password":
+          "Incorrect password.",
+        "auth/invalid-email":
+          "Please enter a valid email.",
+        "auth/network-request-failed":
+          "Check your internet connection."
+      };
+
+      showMessage(
+        errors[error.code] || "Sign in failed. Please try again.",
+        "#c94b4b"
+      );
+
+      if (signinButton) {
+        signinButton.disabled = false;
+        signinButton.textContent = "SIGN IN";
+      }
+    }
+  });
+}
+
+// GOOGLE SIGN UP
 if (googleButton) {
   googleButton.addEventListener("click", async () => {
     try {
@@ -130,20 +191,30 @@ if (googleButton) {
       showMessage("Connecting to Google...");
 
       await signInWithPopup(auth, googleProvider);
-
       redirectHome();
 
     } catch (error) {
-      console.error("Google signup error:", error);
-
-      showMessage(
-        error.code === "auth/popup-closed-by-user"
-          ? "Google sign-in was cancelled."
-          : "Google sign-in failed. Please try again.",
-        "#c94b4b"
-      );
-
+      console.error(error);
+      showMessage("Google sign up failed. Please try again.", "#c94b4b");
       googleButton.disabled = false;
+    }
+  });
+}
+
+// GOOGLE SIGN IN
+if (googleSigninButton) {
+  googleSigninButton.addEventListener("click", async () => {
+    try {
+      googleSigninButton.disabled = true;
+      showMessage("Connecting to Google...");
+
+      await signInWithPopup(auth, googleProvider);
+      redirectHome();
+
+    } catch (error) {
+      console.error(error);
+      showMessage("Google sign in failed. Please try again.", "#c94b4b");
+      googleSigninButton.disabled = false;
     }
   });
 }
