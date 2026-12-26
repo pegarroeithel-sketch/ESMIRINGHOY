@@ -45,7 +45,8 @@ const confirmPassword = document.getElementById("confirmPassword");
 
 /* SETTINGS */
 
-const HOME_URL = "https://sites.google.com/view/eithel-d-pegarro/home";
+const HOME_URL =
+  "https://sites.google.com/view/eithel-d-pegarro/home";
 
 /* MESSAGE HANDLER */
 
@@ -63,16 +64,19 @@ function setLoading(button, loading, originalText) {
   button.textContent = loading ? "PLEASE WAIT..." : originalText;
 }
 
-/* SMOOTH SUCCESS REDIRECT */
+/* REDIRECT AFTER SUCCESSFUL SIGNUP */
 
 function redirectHome() {
-  showMessage("Welcome to ÉCLAT. Your account is ready.", "success");
+  showMessage(
+    "Welcome to ÉCLAT! Your account is ready. Redirecting...",
+    "success"
+  );
 
   document.body.classList.add("page-leaving");
 
   setTimeout(() => {
-    window.location.href = HOME_URL;
-  }, 1300);
+    window.location.replace(HOME_URL);
+  }, 1500);
 }
 
 /* EMAIL AND PASSWORD SIGNUP */
