@@ -10,7 +10,7 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIG
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyDQ4kgqEX68i1jm59OeaiZMxzoOy3Y9WA0",
   authDomain: "esmiringhoy-3e1da.firebaseapp.com",
@@ -21,40 +21,46 @@ const firebaseConfig = {
   measurementId: "G-YE362HXMQ6"
 };
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-const LANDING_PAGE = "https://sites.google.com/view/eithel-d-pegarro/home";
+// LANDING PAGE
+const LANDING_PAGE =
+  "https://sites.google.com/view/eithel-d-pegarro/home";
 
 // ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const signinForm = document.getElementById("signinForm");
 
 const fullnameInput = document.getElementById("fullname");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const confirmPasswordInput = document.getElementById("confirmPassword");
+const signupEmail = document.getElementById("signupEmail");
+const signupPassword = document.getElementById("signupPassword");
+const confirmPassword = document.getElementById("confirmPassword");
 
-const googleButton = document.getElementById("googleSignup");
-const googleSigninButton = document.getElementById("googleSignin");
+const signinEmail = document.getElementById("signinEmail");
+const signinPassword = document.getElementById("signinPassword");
 
 const signupButton = document.getElementById("signupBtn");
 const signinButton = document.getElementById("signinBtn");
 
+const googleSignup = document.getElementById("googleSignup");
+const googleSignin = document.getElementById("googleSignin");
+
 const message = document.getElementById("message");
 
-// MESSAGE
-function showMessage(text, color = "#b8955b") {
+// MESSAGE FUNCTION
+function showMessage(text, color = "#a78957") {
   if (message) {
     message.textContent = text;
     message.style.color = color;
   }
 }
 
-// REDIRECT
+// SUCCESS REDIRECT
 function redirectHome() {
-  showMessage("Welcome to ÉCLAT! Redirecting...", "#b8955b");
+  showMessage("Welcome to ÉCLAT! Redirecting...", "#a78957");
 
   setTimeout(() => {
     window.location.replace(LANDING_PAGE);
@@ -66,17 +72,12 @@ if (signupForm) {
   signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const fullname = fullnameInput?.value.trim();
-    const email = emailInput?.value.trim();
-    const password = passwordInput?.value;
-    const confirmPassword = confirmPasswordInput?.value;
+    const fullname = fullnameInput.value.trim();
+    const email = signupEmail.value.trim();
+    const password = signupPassword.value;
+    const confirm = confirmPassword.value;
 
-    if (!fullname || !email || !password || !confirmPassword) {
-      showMessage("Please complete all fields.", "#c94b4b");
-      return;
-    }
-
-    if (password !== confirmPassword) {
+    if (password !== confirm) {
       showMessage("Passwords do not match.", "#c94b4b");
       return;
     }
@@ -87,10 +88,8 @@ if (signupForm) {
     }
 
     try {
-      if (signupButton) {
-        signupButton.disabled = true;
-        signupButton.textContent = "CREATING ACCOUNT...";
-      }
+      signupButton.disabled = true;
+      signupButton.textContent = "CREATING ACCOUNT...";
 
       const result = await createUserWithEmailAndPassword(
         auth,
@@ -105,17 +104,17 @@ if (signupForm) {
       redirectHome();
 
     } catch (error) {
-      console.error(error);
+      console.error("Signup error:", error);
 
       const errors = {
         "auth/email-already-in-use":
-          "Account already exists. Please sign in.",
+          "This email already has an account. Please sign in.",
         "auth/invalid-email":
-          "Please enter a valid email.",
+          "Please enter a valid email address.",
         "auth/weak-password":
           "Password must be at least 6 characters.",
         "auth/network-request-failed":
-          "Check your internet connection."
+          "Network error. Check your connection."
       };
 
       showMessage(
@@ -123,10 +122,8 @@ if (signupForm) {
         "#c94b4b"
       );
 
-      if (signupButton) {
-        signupButton.disabled = false;
-        signupButton.textContent = "SIGN UP";
-      }
+      signupButton.disabled = false;
+      signupButton.textContent = "CREATE ACCOUNT";
     }
   });
 }
@@ -136,26 +133,19 @@ if (signinForm) {
   signinForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = emailInput?.value.trim();
-    const password = passwordInput?.value;
-
-    if (!email || !password) {
-      showMessage("Enter your email and password.", "#c94b4b");
-      return;
-    }
+    const email = signinEmail.value.trim();
+    const password = signinPassword.value;
 
     try {
-      if (signinButton) {
-        signinButton.disabled = true;
-        signinButton.textContent = "SIGNING IN...";
-      }
+      signinButton.disabled = true;
+      signinButton.textContent = "SIGNING IN...";
 
       await signInWithEmailAndPassword(auth, email, password);
 
       redirectHome();
 
     } catch (error) {
-      console.error(error);
+      console.error("Signin error:", error);
 
       const errors = {
         "auth/invalid-credential":
@@ -165,9 +155,9 @@ if (signinForm) {
         "auth/wrong-password":
           "Incorrect password.",
         "auth/invalid-email":
-          "Please enter a valid email.",
+          "Please enter a valid email address.",
         "auth/network-request-failed":
-          "Check your internet connection."
+          "Network error. Check your connection."
       };
 
       showMessage(
@@ -175,46 +165,56 @@ if (signinForm) {
         "#c94b4b"
       );
 
-      if (signinButton) {
-        signinButton.disabled = false;
-        signinButton.textContent = "SIGN IN";
-      }
+      signinButton.disabled = false;
+      signinButton.textContent = "SIGN IN";
     }
   });
 }
 
 // GOOGLE SIGN UP
-if (googleButton) {
-  googleButton.addEventListener("click", async () => {
+if (googleSignup) {
+  googleSignup.addEventListener("click", async () => {
     try {
-      googleButton.disabled = true;
+      googleSignup.disabled = true;
       showMessage("Connecting to Google...");
 
       await signInWithPopup(auth, googleProvider);
+
       redirectHome();
 
     } catch (error) {
-      console.error(error);
-      showMessage("Google sign up failed. Please try again.", "#c94b4b");
-      googleButton.disabled = false;
+      console.error("Google signup error:", error);
+
+      showMessage(
+        "Google authentication failed. Please try again.",
+        "#c94b4b"
+      );
+
+      googleSignup.disabled = false;
     }
   });
 }
 
 // GOOGLE SIGN IN
-if (googleSigninButton) {
-  googleSigninButton.addEventListener("click", async () => {
+if (googleSignin) {
+  googleSignin.addEventListener("click", async () => {
     try {
-      googleSigninButton.disabled = true;
+      googleSignin.disabled = true;
       showMessage("Connecting to Google...");
 
       await signInWithPopup(auth, googleProvider);
+
       redirectHome();
 
     } catch (error) {
-      console.error(error);
-      showMessage("Google sign in failed. Please try again.", "#c94b4b");
-      googleSigninButton.disabled = false;
+      console.error("Google signin error:", error);
+
+      showMessage(
+        "Google authentication failed. Please try again.",
+        "#c94b4b"
+      );
+
+      googleSignin.disabled = false;
     }
   });
 }
