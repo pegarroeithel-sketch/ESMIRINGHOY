@@ -26,9 +26,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-// LANDING PAGE
-const LANDING_PAGE =
-  "https://sites.google.com/view/eithel-d-pegarro/home";
+// ONE REDIRECT DESTINATION FOR ALL LOGIN METHODS
+const LANDING_PAGE = "https://sites.google.com/view/eithel-d-pegarro/home";
 
 // ELEMENTS
 const signupForm = document.getElementById("signupForm");
@@ -52,18 +51,18 @@ const message = document.getElementById("message");
 
 // MESSAGE FUNCTION
 function showMessage(text, color = "#a78957") {
-  if (message) {
-    message.textContent = text;
-    message.style.color = color;
-  }
+  if (!message) return;
+
+  message.textContent = text;
+  message.style.color = color;
 }
 
-// SUCCESS REDIRECT
+// UNIVERSAL REDIRECT
 function redirectHome() {
   showMessage("Welcome to ÉCLAT! Redirecting...", "#a78957");
 
   setTimeout(() => {
-    window.location.replace(LANDING_PAGE);
+    window.location.assign(LANDING_PAGE);
   }, 1200);
 }
 
@@ -76,6 +75,11 @@ if (signupForm) {
     const email = signupEmail.value.trim();
     const password = signupPassword.value;
     const confirm = confirmPassword.value;
+
+    if (!fullname || !email || !password || !confirm) {
+      showMessage("Please complete all fields.", "#c94b4b");
+      return;
+    }
 
     if (password !== confirm) {
       showMessage("Passwords do not match.", "#c94b4b");
@@ -136,6 +140,11 @@ if (signinForm) {
     const email = signinEmail.value.trim();
     const password = signinPassword.value;
 
+    if (!email || !password) {
+      showMessage("Please enter your email and password.", "#c94b4b");
+      return;
+    }
+
     try {
       signinButton.disabled = true;
       signinButton.textContent = "SIGNING IN...";
@@ -171,50 +180,38 @@ if (signinForm) {
   });
 }
 
+// GOOGLE AUTHENTICATION
+async function googleLogin(button) {
+  try {
+    button.disabled = true;
+    showMessage("Connecting to Google...");
+
+    await signInWithPopup(auth, googleProvider);
+
+    redirectHome();
+
+  } catch (error) {
+    console.error("Google authentication error:", error);
+
+    showMessage(
+      "Google authentication failed. Please try again.",
+      "#c94b4b"
+    );
+
+    button.disabled = false;
+  }
+}
+
 // GOOGLE SIGN UP
 if (googleSignup) {
-  googleSignup.addEventListener("click", async () => {
-    try {
-      googleSignup.disabled = true;
-      showMessage("Connecting to Google...");
-
-      await signInWithPopup(auth, googleProvider);
-
-      redirectHome();
-
-    } catch (error) {
-      console.error("Google signup error:", error);
-
-      showMessage(
-        "Google authentication failed. Please try again.",
-        "#c94b4b"
-      );
-
-      googleSignup.disabled = false;
-    }
+  googleSignup.addEventListener("click", () => {
+    googleLogin(googleSignup);
   });
 }
 
 // GOOGLE SIGN IN
 if (googleSignin) {
-  googleSignin.addEventListener("click", async () => {
-    try {
-      googleSignin.disabled = true;
-      showMessage("Connecting to Google...");
-
-      await signInWithPopup(auth, googleProvider);
-
-      redirectHome();
-
-    } catch (error) {
-      console.error("Google signin error:", error);
-
-      showMessage(
-        "Google authentication failed. Please try again.",
-        "#c94b4b"
-      );
-
-      googleSignin.disabled = false;
-    }
+  googleSignin.addEventListener("click", () => {
+    googleLogin(googleSignin);
   });
 }
