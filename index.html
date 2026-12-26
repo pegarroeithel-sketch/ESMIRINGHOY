@@ -4,635 +4,367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf7f2">
-<title>ÉCLAT BEAUTY | Create Account</title>
+<meta name="theme-color" content="#f8f5ef">
+<title>ÉCLAT BEAUTY | Timeless Beauty</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --cream:#faf7f2;
-  --ivory:#f1e9df;
-  --white:#fffefa;
-  --gold:#b99a68;
-  --brown:#44362e;
-  --muted:#93847a;
-  --border:#e9e0d6;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+min-height:100vh;
+background:#f8f5ef;
+color:#342c24;
+font-family:'DM Sans',sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px 15px;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+.container{
+width:100%;
+max-width:1050px;
+min-height:650px;
+display:grid;
+grid-template-columns:1fr 1fr;
+background:#fffdf9;
+box-shadow:0 20px 70px rgba(54,42,27,.12);
+border-radius:5px;
+overflow:hidden;
 }
 
-body {
-  min-height:100vh;
-  background:var(--cream);
-  color:var(--brown);
-  font-family:'DM Sans',sans-serif;
-  display:flex;
-  flex-direction:column;
+.visual{
+position:relative;
+min-height:650px;
+background:
+linear-gradient(rgba(35,27,19,.12),rgba(35,27,19,.48)),
+url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85")
+center/cover;
+display:flex;
+align-items:flex-end;
+padding:55px;
+color:white;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
+.visual-content{max-width:390px}
+.eyebrow{font-size:10px;letter-spacing:4px;margin-bottom:20px}
+
+.visual h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(38px,5vw,62px);
+font-weight:400;
+line-height:1.1;
+margin-bottom:18px;
 }
 
-.topbar {
-  height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 8%;
-  border-bottom:1px solid var(--border);
-  background:rgba(250,247,242,.95);
+.visual p{
+font-size:13px;
+line-height:1.9;
+color:rgba(255,255,255,.85);
 }
 
-.logo {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  letter-spacing:4px;
+.form-side{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:45px;
 }
 
-.logo span {
-  color:var(--gold);
+.form-content{width:100%;max-width:380px}
+
+.brand{text-align:center;margin-bottom:32px}
+.brand-mark{
+font-family:'Playfair Display',serif;
+font-size:37px;
+letter-spacing:5px;
+color:#a78957;
+}
+.brand-name{font-size:11px;letter-spacing:5px;margin-top:5px}
+.brand-caption{
+font-size:9px;
+letter-spacing:3px;
+color:#a28b6b;
+margin-top:10px;
 }
 
-.back-link {
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--muted);
-  transition:.3s;
+.tabs{
+display:flex;
+border-bottom:1px solid #e7dfd3;
+margin-bottom:26px;
 }
 
-.back-link:hover {
-  color:var(--gold);
+.tab{
+flex:1;
+border:0;
+background:transparent;
+padding:15px;
+font-family:inherit;
+font-size:11px;
+letter-spacing:2px;
+color:#a69a88;
+cursor:pointer;
+border-bottom:2px solid transparent;
 }
 
-main {
-  flex:1;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  max-width:1200px;
-  width:100%;
-  margin:auto;
-  padding:55px 7%;
-  gap:75px;
-  align-items:center;
+.tab.active{
+color:#9a7949;
+border-bottom-color:#a78957;
 }
 
-.visual {
-  min-height:620px;
-  position:relative;
-  overflow:hidden;
-  background:#e9ddd2;
-  animation:slideLeft 1s ease both;
+.heading{
+font-family:'Playfair Display',serif;
+font-size:30px;
+font-weight:400;
+margin-bottom:8px;
 }
 
-.visual img {
-  width:100%;
-  height:100%;
-  min-height:620px;
-  position:absolute;
-  inset:0;
-  object-fit:cover;
+.subtitle{
+color:#968b7e;
+font-size:12px;
+line-height:1.7;
+margin-bottom:25px;
 }
 
-.visual::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    to top,
-    rgba(45,32,25,.65),
-    transparent 55%
-  );
+.field{margin-bottom:16px}
+
+.field label{
+display:block;
+font-size:10px;
+letter-spacing:1.5px;
+margin-bottom:9px;
+color:#74695c;
 }
 
-.visual-caption {
-  position:absolute;
-  z-index:2;
-  bottom:45px;
-  left:35px;
-  right:30px;
-  color:white;
+.field input{
+width:100%;
+padding:14px 13px;
+border:1px solid #e6ded2;
+background:#fffefa;
+outline:none;
+font-family:inherit;
+font-size:12px;
+color:#342c24;
+transition:.3s;
 }
 
-.visual-caption small {
-  color:#e8cfaa;
-  letter-spacing:4px;
-  font-size:9px;
+.field input:focus{
+border-color:#ad9062;
+box-shadow:0 0 0 3px rgba(173,144,98,.08);
 }
 
-.visual-caption h2 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:48px;
-  line-height:1.15;
-  margin:15px 0;
+.primary-btn{
+width:100%;
+border:0;
+padding:16px;
+background:#a78957;
+color:white;
+font-family:inherit;
+font-size:10px;
+letter-spacing:3px;
+cursor:pointer;
+margin-top:7px;
+transition:.3s;
 }
 
-.visual-caption p {
-  font-size:11px;
-  line-height:2;
-  color:#f0e8df;
-  max-width:300px;
+.primary-btn:hover{background:#826943}
+.primary-btn:disabled{opacity:.6;cursor:wait}
+
+.divider{
+display:flex;
+align-items:center;
+gap:14px;
+margin:22px 0;
+color:#b4a99a;
+font-size:10px;
 }
 
-.signup-panel {
-  width:100%;
-  max-width:410px;
-  margin:auto;
-  animation:slideRight 1s ease both;
+.divider:before,.divider:after{
+content:"";
+height:1px;
+background:#e8e0d5;
+flex:1;
 }
 
-.brand {
-  text-align:center;
-  margin-bottom:35px;
+.google-btn{
+width:100%;
+padding:14px;
+border:1px solid #e6ded2;
+background:transparent;
+color:#51483e;
+font-family:inherit;
+font-size:11px;
+cursor:pointer;
+transition:.3s;
 }
 
-.brand-symbol {
-  font-family:'Playfair Display',serif;
-  font-size:40px;
-  color:var(--gold);
+.google-btn:hover{background:#f6f1e9}
+.google-btn:disabled{opacity:.6;cursor:wait}
+
+#message{
+min-height:22px;
+text-align:center;
+font-size:11px;
+margin-top:15px;
+line-height:1.5;
 }
 
-.brand h2 {
-  font-family:'Playfair Display',serif;
-  font-size:24px;
-  font-weight:400;
-  letter-spacing:5px;
-  margin-top:3px;
+.back-link{
+display:block;
+text-align:center;
+margin-top:22px;
+color:#968b7e;
+font-size:10px;
+text-decoration:none;
+letter-spacing:1px;
 }
 
-.brand p {
-  font-size:9px;
-  letter-spacing:3px;
-  color:var(--muted);
-  margin-top:8px;
-}
+.back-link:hover{color:#a78957}
+.hidden{display:none!important}
 
-.heading {
-  text-align:center;
-  margin-bottom:30px;
-}
-
-.heading h1 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:37px;
-}
-
-.heading p {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-  margin-top:10px;
-}
-
-.field {
-  margin-bottom:17px;
-}
-
-.field label {
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-bottom:9px;
-  color:var(--brown);
-}
-
-.field input {
-  width:100%;
-  padding:15px;
-  border:1px solid var(--border);
-  background:var(--white);
-  color:var(--brown);
-  font-family:inherit;
-  font-size:12px;
-  outline:none;
-  transition:.3s;
-}
-
-.field input::placeholder {
-  color:#b3a69b;
-}
-
-.field input:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(185,154,104,.12);
-}
-
-.password-wrap {
-  position:relative;
-}
-
-.password-wrap input {
-  padding-right:65px;
-}
-
-.toggle {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:1px;
-  cursor:pointer;
-}
-
-.submit-btn {
-  width:100%;
-  padding:17px;
-  margin-top:8px;
-  background:var(--brown);
-  color:white;
-  border:1px solid var(--brown);
-  font-family:inherit;
-  font-size:9px;
-  letter-spacing:2.5px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.submit-btn:hover {
-  background:var(--gold);
-  border-color:var(--gold);
-  transform:translateY(-3px);
-}
-
-.submit-btn:active {
-  transform:scale(.98);
-}
-
-.submit-btn:disabled,
-.google-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-  transform:none;
-}
-
-.divider {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-  margin:24px 0;
-}
-
-.divider::before,
-.divider::after {
-  content:"";
-  height:1px;
-  flex:1;
-  background:var(--border);
-}
-
-.google-btn {
-  width:100%;
-  padding:15px;
-  background:transparent;
-  border:1px solid var(--border);
-  color:var(--brown);
-  font-family:inherit;
-  font-size:11px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.google-btn:hover {
-  border-color:var(--gold);
-  background:var(--white);
-  transform:translateY(-2px);
-}
-
-#message {
-  min-height:22px;
-  margin-top:15px;
-  text-align:center;
-  font-size:11px;
-  line-height:1.6;
-  color:#a65d50;
-}
-
-.login-text {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:20px;
-}
-
-.login-text a {
-  color:var(--gold);
-  font-weight:600;
-}
-
-.footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
-  padding:22px;
-  border-top:1px solid var(--border);
-}
-
-.transition-screen {
-  position:fixed;
-  inset:0;
-  background:var(--cream);
-  z-index:20;
-  display:grid;
-  place-items:center;
-  opacity:0;
-  visibility:hidden;
-  transition:.5s;
-}
-
-.transition-screen span {
-  font-family:'Playfair Display',serif;
-  color:var(--gold);
-  font-size:35px;
-  letter-spacing:7px;
-}
-
-body.page-leaving .transition-screen {
-  opacity:1;
-  visibility:visible;
-}
-
-@keyframes slideLeft {
-  from {opacity:0;transform:translateX(-25px);}
-  to {opacity:1;transform:translateX(0);}
-}
-
-@keyframes slideRight {
-  from {opacity:0;transform:translateX(25px);}
-  to {opacity:1;transform:translateX(0);}
-}
-
-@media(max-width:850px) {
-  main {
-    grid-template-columns:1fr;
-    gap:40px;
-    padding:35px 6%;
-  }
-
-  .visual {
-    min-height:320px;
-  }
-
-  .visual img {
-    min-height:320px;
-  }
-
-  .visual-caption h2 {
-    font-size:37px;
-  }
-
-  .signup-panel {
-    max-width:480px;
-  }
-}
-
-@media(max-width:480px) {
-  .topbar {
-    padding:0 6%;
-  }
-
-  .logo {
-    font-size:21px;
-  }
-
-  .back-link {
-    font-size:8px;
-  }
-
-  main {
-    padding:25px 6%;
-  }
-
-  .visual,
-  .visual img {
-    min-height:260px;
-  }
-
-  .visual-caption {
-    bottom:25px;
-    left:22px;
-  }
-
-  .visual-caption h2 {
-    font-size:32px;
-  }
-
-  .heading h1 {
-    font-size:32px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+@media(max-width:760px){
+.container{max-width:470px;grid-template-columns:1fr}
+.visual{min-height:230px;padding:28px}
+.visual h1{font-size:37px}
+.visual p{font-size:11px}
+.form-side{padding:35px 24px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a href="https://sites.google.com/view/eithel-d-pegarro/home" class="logo">
-    ÉCLAT<span>.</span>
-  </a>
+<div class="container">
 
-  <a href="https://sites.google.com/view/eithel-d-pegarro/home" class="back-link">
-    ← Back to Homepage
-  </a>
-</header>
+<section class="visual">
+<div class="visual-content">
+<div class="eyebrow">THE ART OF NATURAL BEAUTY</div>
+<h1>Beauty begins with the way you feel.</h1>
+<p>
+Discover a world where elegance meets simplicity.
+Your journey to timeless beauty starts here.
+</p>
+</div>
+</section>
 
-<main>
+<section class="form-side">
+<div class="form-content">
 
-  <section class="visual">
-    <img
-      src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85"
-      alt="ÉCLAT beauty collection">
+<div class="brand">
+<div class="brand-mark">É</div>
+<div class="brand-name">ÉCLAT BEAUTY</div>
+<div class="brand-caption">TIMELESS BEAUTY · NATURAL ELEGANCE</div>
+</div>
 
-    <div class="visual-caption">
-      <small>THE ÉCLAT EXPERIENCE</small>
-      <h2>Discover Your<br>Own Kind of Beauty.</h2>
-      <p>
-        Celebrate individuality, embrace elegance,
-        and make every moment your own.
-      </p>
-    </div>
-  </section>
+<div class="tabs">
+<button type="button" class="tab active" id="signupTab">SIGN UP</button>
+<button type="button" class="tab" id="signinTab">SIGN IN</button>
+</div>
 
-  <section class="signup-panel">
+<!-- SIGN UP -->
+<div id="signupSection">
 
-    <div class="brand">
-      <div class="brand-symbol">É</div>
-      <h2>ÉCLAT</h2>
-      <p>THE ART OF NATURAL BEAUTY</p>
-    </div>
+<h2 class="heading">Create an account</h2>
+<p class="subtitle">Join ÉCLAT and begin your beauty journey.</p>
 
-    <div class="heading">
-      <h1>Create Your Account</h1>
-      <p>Welcome to ÉCLAT. Your beauty journey begins here.</p>
-    </div>
+<form id="signupForm">
 
-    <form id="signupForm">
+<div class="field">
+<label for="fullname">FULL NAME</label>
+<input type="text" id="fullname" placeholder="Enter your full name" autocomplete="name" required>
+</div>
 
-      <div class="field">
-        <label for="fullname">FULL NAME</label>
-        <input
-          type="text"
-          id="fullname"
-          placeholder="Enter your full name"
-          autocomplete="name"
-          required>
-      </div>
+<div class="field">
+<label for="signupEmail">EMAIL ADDRESS</label>
+<input type="email" id="signupEmail" placeholder="Enter your email" autocomplete="email" required>
+</div>
 
-      <div class="field">
-        <label for="email">EMAIL ADDRESS</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Enter your email address"
-          autocomplete="email"
-          required>
-      </div>
+<div class="field">
+<label for="signupPassword">PASSWORD</label>
+<input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" required>
+</div>
 
-      <div class="field">
-        <label for="password">PASSWORD</label>
-        <div class="password-wrap">
-          <input
-            type="password"
-            id="password"
-            placeholder="Create a password"
-            autocomplete="new-password"
-            minlength="6"
-            required>
-          <button class="toggle" type="button" data-target="password">SHOW</button>
-        </div>
-      </div>
+<div class="field">
+<label for="confirmPassword">CONFIRM PASSWORD</label>
+<input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
+</div>
 
-      <div class="field">
-        <label for="confirmPassword">CONFIRM PASSWORD</label>
-        <div class="password-wrap">
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-            autocomplete="new-password"
-            required>
-          <button class="toggle" type="button" data-target="confirmPassword">SHOW</button>
-        </div>
-      </div>
+<button type="submit" class="primary-btn" id="signupBtn">CREATE ACCOUNT</button>
 
-      <button class="submit-btn" id="signupBtn" type="submit">
-        CREATE ACCOUNT
-      </button>
+</form>
 
-    </form>
+<div class="divider">OR CONTINUE WITH</div>
 
-    <div class="divider">OR</div>
+<button type="button" class="google-btn" id="googleSignup">
+Continue with Google
+</button>
 
-    <button class="google-btn" id="googleSignup" type="button">
-      Continue with Google
-    </button>
+</div>
 
-    <div id="message" role="status" aria-live="polite"></div>
+<!-- SIGN IN -->
+<div id="signinSection" class="hidden">
 
-    <p class="login-text">
-      Already have an account?
-      <a href="login.html">Sign In</a>
-    </p>
+<h2 class="heading">Welcome back</h2>
+<p class="subtitle">Sign in to continue your ÉCLAT experience.</p>
 
-  </section>
+<form id="signinForm">
 
-</main>
+<div class="field">
+<label for="signinEmail">EMAIL ADDRESS</label>
+<input type="email" id="signinEmail" placeholder="Enter your email" autocomplete="email" required>
+</div>
 
-<footer class="footer">
-  ÉCLAT BEAUTY · ELEGANCE IN EVERY DETAIL
-</footer>
+<div class="field">
+<label for="signinPassword">PASSWORD</label>
+<input type="password" id="signinPassword" placeholder="Enter your password" autocomplete="current-password" required>
+</div>
 
-<div class="transition-screen">
-  <span>ÉCLAT</span>
+<button type="submit" class="primary-btn" id="signinBtn">SIGN IN</button>
+
+</form>
+
+<div class="divider">OR CONTINUE WITH</div>
+
+<button type="button" class="google-btn" id="googleSignin">
+Continue with Google
+</button>
+
+</div>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<a href="https://sites.google.com/view/eithel-d-pegarro/home" class="back-link">
+← BACK TO ÉCLAT BEAUTY
+</a>
+
+</div>
+</section>
 </div>
 
 <script>
-/* PASSWORD VISIBILITY */
+const signupTab=document.getElementById("signupTab");
+const signinTab=document.getElementById("signinTab");
+const signupSection=document.getElementById("signupSection");
+const signinSection=document.getElementById("signinSection");
+const message=document.getElementById("message");
 
-document.querySelectorAll(".toggle").forEach(button => {
-  button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.target);
-    const visible = input.type === "password";
+function switchTab(mode){
+message.textContent="";
+const isSignup=mode==="signup";
+signupSection.classList.toggle("hidden",!isSignup);
+signinSection.classList.toggle("hidden",isSignup);
+signupTab.classList.toggle("active",isSignup);
+signinTab.classList.toggle("active",!isSignup);
+}
 
-    input.type = visible ? "text" : "password";
-    button.textContent = visible ? "HIDE" : "SHOW";
-  });
-});
-
-/* SUCCESS AND ERROR MESSAGE ANIMATION */
-
-const messageElement = document.getElementById("message");
-
-const messageObserver = new MutationObserver(() => {
-  messageElement.animate(
-    [
-      {opacity:0, transform:"translateY(6px)"},
-      {opacity:1, transform:"translateY(0)"}
-    ],
-    {duration:350, easing:"ease-out"}
-  );
-});
-
-messageObserver.observe(messageElement, {
-  childList:true,
-  characterData:true,
-  subtree:true
-});
-
-/* NAVIGATION TRANSITION */
-
-document.querySelectorAll("a[href]").forEach(link => {
-  link.addEventListener("click", event => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      link.target === "_blank"
-    ) return;
-
-    const url = new URL(link.href, location.href);
-
-    if (url.origin !== location.origin) return;
-
-    event.preventDefault();
-    document.body.classList.add("page-leaving");
-
-    setTimeout(() => {
-      location.href = link.href;
-    }, 450);
-  });
-});
+signupTab.addEventListener("click",()=>switchTab("signup"));
+signinTab.addEventListener("click",()=>switchTab("signin"));
 </script>
 
-<script type="module" src="script.js"></script>
+<script type="module" src="./script.js"></script>
 
 </body>
 </html>
